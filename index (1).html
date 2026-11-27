@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Pendientes Sostenibilidad · UN 2026 · Intercorp Retail</title>
+<style>
+  :root{
+    --navy:#0B2A8A; --navy-2:#132F7A; --sky:#3DB5F0; --pink:#E8197C;
+    --font:"Century Gothic","Outfit","Segoe UI",system-ui,sans-serif; --ink:#14203B; --ink-2:#4A5570; --ink-3:#7A8399;
+    --bg:#F5F6FA; --card:#FFFFFF; --line:#E3E6EE; --line-2:#EEF0F5;
+    --env-bg:#D7F0DE; --env-tx:#14643A; --env-dot:#2E9E5B;
+    --par-bg:#FFF0C2; --par-tx:#7A5800; --par-dot:#D9A400;
+    --pen-bg:#FFDCCF; --pen-tx:#A3360E; --pen-dot:#E2622F;
+    --na-bg:#EDEFF3;  --na-tx:#6B7385;  --na-dot:#A9AFBC;
+    --r:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.4}
+  button,select,input{font:inherit;color:inherit}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{background:var(--navy);color:#fff}
+  header .wrap{display:flex;align-items:center;gap:16px;padding-top:26px;padding-bottom:22px;flex-wrap:wrap}
+  .brand img{display:block;height:28px;margin-bottom:8px}
+  .unlogos{height:22px;opacity:.95}
+  .brand small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;font-weight:600}
+  .brand h1{margin:2px 0 0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .hdr-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .corte{font-size:12px;opacity:.85;margin-right:6px}
+  .btn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:13px}
+  .btn:hover{background:rgba(255,255,255,.12)}
+  .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+  .btn.primary:hover{background:#E8ECF8}
+  .source{background:#E8ECF8;color:var(--navy-2);font-size:12px}
+  .source .wrap{padding-top:7px;padding-bottom:7px}
+
+  /* Filters */
+  .filters{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin:20px 0 16px}
+  .f-group label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)}
+  .chip:hover{border-color:#B9C2DA}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  select,input[type=search]{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 10px;min-width:190px}
+  .f-clear{margin-left:auto;background:none;border:none;color:var(--navy);font-weight:600;cursor:pointer;padding:8px 0}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .kpi .k-lbl{font-size:12px;font-weight:600;color:var(--ink-2)}
+  .kpi .k-val{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px;color:var(--ink)}
+  .kpi .k-sub{font-size:12px;color:var(--ink-3)}
+  .kpi.hero{background:var(--navy);border-color:var(--navy);color:#fff}
+  .kpi.hero .k-lbl,.kpi.hero .k-sub{color:rgba(255,255,255,.8)}
+  .kpi.hero .k-val{color:#fff}
+  .lvl{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+  .kpi.hero .lvl{background:rgba(255,255,255,.18);color:#fff}
+
+  /* Cards */
+  .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+  .card h2{font-size:15px;margin:0 0 2px;font-weight:700}
+  .card .sub{font-size:12px;color:var(--ink-3);margin:0 0 14px}
+
+  /* UN bars */
+  .unbar{display:grid;grid-template-columns:96px 1fr 150px;align-items:center;gap:12px;padding:7px 6px;border-radius:8px;cursor:pointer}
+  .unbar:hover{background:var(--line-2)}
+  .unbar.on{background:#E8ECF8}
+  .unbar .nm{font-weight:700;font-size:13px}
+  .track{height:12px;background:var(--line-2);border-radius:4px;position:relative;overflow:hidden}
+  .fill{height:100%;background:var(--navy);border-radius:0 4px 4px 0}
+  .unbar .meta{font-size:12px;color:var(--ink-2);display:flex;gap:8px;align-items:center;justify-content:flex-end}
+  .unbar .pct{font-weight:700;color:var(--ink);font-size:14px;min-width:38px;text-align:right}
+
+  /* Tema bars */
+  .temabar{display:grid;grid-template-columns:170px 1fr 28px;align-items:center;gap:10px;padding:4px 0;font-size:13px;cursor:pointer}
+  .temabar:hover .tnm{color:var(--navy);text-decoration:underline}
+  .temabar .tnm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+  .temabar .stack{display:flex;gap:2px;height:12px}
+  .temabar .seg{height:100%}
+  .temabar .seg:last-child{border-radius:0 4px 4px 0}
+  .temabar .n{font-weight:700;text-align:right}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:12px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+  /* Matrix table */
+  .tbl-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+  thead th{position:sticky;top:0;background:var(--card);text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:8px 8px;border-bottom:1px solid var(--line)}
+  thead th.u{text-align:center;cursor:pointer}
+  thead th.u:hover,thead th.u.on{color:var(--navy)}
+  tbody td{padding:8px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+  tbody tr:hover td{background:#FAFBFD}
+  .sol{font-weight:600;color:var(--ink);white-space:pre-line}
+  .tema{font-size:11px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .st{display:block;text-align:center;border-radius:6px;padding:5px 4px;font-size:12px;font-weight:600;min-width:78px}
+  .st.Enviado{background:var(--env-bg);color:var(--env-tx)}
+  .st.Parcial{background:var(--par-bg);color:var(--par-tx)}
+  .st.Pendiente{background:var(--pen-bg);color:var(--pen-tx)}
+  .st.NA{background:var(--na-bg);color:var(--na-tx);font-weight:500}
+  .st.dim{opacity:.28}
+  .fecha{white-space:nowrap;font-size:12px;color:var(--ink-2)}
+  .tag{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:1px 6px;margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+  .tag.venc{background:var(--pen-bg);color:var(--pen-tx)}
+  .tag.ok{background:var(--env-bg);color:var(--env-tx)}
+  .notes-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px;color:var(--navy);font-weight:600;white-space:nowrap}
+  .notes-row td{background:#FAFBFD;padding:10px 14px 14px}
+  .notes-row .nt{white-space:pre-line;font-size:13px;color:var(--ink-2);max-width:900px}
+  .link{display:inline-block;margin-top:6px;background:var(--navy);color:#fff;font-weight:600;font-size:12px;text-decoration:none;border-radius:6px;padding:4px 10px}
+  .link:hover{background:var(--navy-2)}
+  .empty{text-align:center;color:var(--ink-3);padding:30px}
+
+  footer{color:var(--ink-3);font-size:12px;padding:20px 0 40px}
+  footer b{color:var(--ink-2)}
+
+  #tip{position:fixed;pointer-events:none;background:#14203B;color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;max-width:340px;white-space:pre-line;z-index:50;opacity:0;transition:opacity .08s;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+
+  /* Modal for image */
+  .modal{position:fixed;inset:0;background:rgba(10,18,40,.55);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:14px;max-width:1000px;width:100%;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+  .modal .bar{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .modal .bar b{margin-right:auto}
+  .modal .bar .btn{color:var(--navy);border-color:var(--line)}
+  .modal .bar .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .modal .prev{overflow:auto;padding:16px;background:var(--bg)}
+  .modal .prev img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+  .modal .msg{font-size:12px;color:var(--env-tx);padding:0 16px 10px;min-height:18px}
+
+  @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+  @media print{header .hdr-actions,.filters,.notes-btn{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="data:image/png;base64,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" alt="Intercorp Retail">
+      <small>Sostenibilidad</small>
+      <h1>Pendientes Sostenibilidad · UN 2026</h1>
+    </div>
+    <div class="hdr-actions">
+      <img class="unlogos" src="data:image/png;base64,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" alt="Empresas de Intercorp Retail">
+      <span class="corte" id="corte"></span>
+      <button class="btn" id="btnLoad" title="Vista previa con otro Excel (solo en tu navegador)">Cargar Excel</button>
+      <button class="btn primary" id="btnImg">Imagen para correo</button>
+      <input type="file" id="file" accept=".xlsx" hidden>
+    </div>
+  </div>
+</header>
+<div class="source"><div class="wrap" id="source">Cargando datos…</div></div>
+
+<main class="wrap">
+  <section class="filters">
+    <div class="f-group">
+      <label>Unidad de negocio</label>
+      <div class="chips" id="unChips"></div>
+    </div>
+    <div class="f-group">
+      <label for="tema">Temática</label>
+      <select id="tema"></select>
+    </div>
+    <div class="f-group">
+      <label for="q">Buscar</label>
+      <input type="search" id="q" placeholder="Solicitud, nota…">
+    </div>
+    <button class="f-clear" id="clear">Limpiar filtros</button>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Avance por unidad de negocio</h2>
+      <p class="sub">Enviado = 1 · Parcial = 0,5 · No aplica no cuenta. Toca una UN para filtrar todo.</p>
+      <div id="unBars"></div>
+    </div>
+    <div class="card">
+      <h2>Entregas por temática</h2>
+      <p class="sub" id="temaSub">Entregas pendientes y parciales en las solicitudes visibles.</p>
+      <div id="temaBars"></div>
+      <div class="legend">
+        <span><i style="background:var(--pen-dot)"></i>Pendiente</span>
+        <span><i style="background:var(--par-dot)"></i>Parcial</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Semáforo de solicitudes</h2>
+    <p class="sub" id="tblSub"></p>
+    <div class="tbl-wrap"><table id="tbl"></table></div>
+    <div class="legend">
+      <span><i style="background:var(--env-dot)"></i>Enviado</span>
+      <span><i style="background:var(--par-dot)"></i>Parcial</span>
+      <span><i style="background:var(--pen-dot)"></i>Pendiente</span>
+      <span><i style="background:var(--na-dot)"></i>No aplica</span>
+    </div>
+  </section>
+
+  <footer>
+    <b>¿Cómo se actualiza?</b> Actualiza tu Excel y súbelo al repositorio con el nombre <b>seguimiento.xlsx</b> (reemplazando el anterior). El tablero lo lee solo. Solo se muestran y cuentan las solicitudes abiertas. Avance = (Enviado + 0,5 × Parcial) ÷ (Enviado + Parcial + Pendiente).
+  </footer>
+</main>
+
+<div id="tip"></div>
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="bar">
+      <b>Imagen para el correo</b>
+      <button class="btn primary" id="btnCopy">Copiar imagen</button>
+      <button class="btn" id="btnDown">Descargar PNG</button>
+      <button class="btn" id="btnClose">Cerrar</button>
+    </div>
+    <div class="msg" id="modalMsg">Usa los filtros del tablero (UN, estado) para cambiar lo que sale en la imagen.</div>
+    <div class="prev"><img id="imgPrev" alt="Vista previa de la imagen para el correo"></div>
+  </div>
+</div>
+
+<script>
+/* ============ DATOS DE RESPALDO (se usan si no se encuentra seguimiento.xlsx) ============ */
+const SNAPSHOT = {"uns": ["SPSA", "IRPHARMA", "RP", "SIP", "OE", "PROMART"], "rows": [{"area": "Intercorp Retail", "tema": "Cadena de Suministro", "sol": "2da Auditoría de Proveedores Críticos", "fecha": "2026-01-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Pendiente", "RP": "Pendiente", "SIP": "Enviado", "OE": "Parcial", "PROMART": "Parcial"}, "notas": "IFXP: Cerrado\nSPSA: Cierra 15 Oct\nOechsle: Octubre. En proceso de ejecución\nPromart: Octubre. Pendiente que registre proveedores en excel\nFAPE: Pendiente\nReal Plaza: Registar 5 nuevos prov. críticos homologados en excel", "link": "https://intercorpretail.sharepoint.com/:x:/s/SostenibilidadIntercorpRetail/IQAFlqvsGRsSQo1ltI_Iq_LTAeBqxm3GtthCTf9-J8H_Vis?e=4iiNVh&CID=1bf5e41c-b62d-a472-e67e-b295fc8fb201&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjExMTIwNzMuMTMiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D"}, {"area": "Intercorp Retail", "tema": "Cadena de Suministro", "sol": "Notificar sobre actualización de prov. criticos", "fecha": "2026-02-28", "st": {"SPSA": "Pendiente", "IRPHARMA": "Parcial", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "OE va a actualizar, va a enviar a Juanca para actualizar. Comercial va a reforzar", "link": ""}, {"area": "Intercorp Retail", "tema": "App Residuos", "sol": "Reporte de tiendas / Envio de reportes RP y PRO", "fecha": "2026-04-30", "st": {"SPSA": "Parcial", "IRPHARMA": "Parcial", "RP": "Pendiente", "SIP": "No Aplica", "OE": "Parcial", "PROMART": "Parcial"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Cadena de Suministro", "sol": "Evaluación de proveedores críticos (nueva plataforma)", "fecha": "2026-06-30", "st": {"SPSA": "Parcial", "IRPHARMA": "Parcial", "RP": "Parcial", "SIP": "Parcial", "OE": "Parcial", "PROMART": "Parcial"}, "notas": "Promart: 19/42 % desde Diciembre", "link": ""}, {"area": "Intercorp Retail", "tema": "Cadena de Suministro", "sol": "Planes de Mejora de Proveedores", "fecha": "2026-06-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Parcial", "RP": "Pendiente", "SIP": "Parcial", "OE": "Parcial", "PROMART": "Pendiente"}, "notas": "SPSA: Van 5 de 5\nOE: Van 3 de 5\nIFXP: Van 2 de 5 (1 proveedor confirmó que no podrá realizarlo)\nPromart: Van 1 de 5\nFAPE: Pendiente registrar en excel\nRP: Pendiente registrar en excel", "link": "https://intercorpretail.sharepoint.com/:x:/r/sites/SostenibilidadIntercorpRetail/_layouts/15/Doc.aspx?sourcedoc=%7Bb9057e3b-b65f-4b44-965a-44c735699c5f%7D&action=edit&activeCell=%27Sheet1%27!J13&wdinitialsession=8364dfb8-60e9-f4cb-75a7-982f6df80fc8&wdrldsc=4&wdrldc=1&wdrldr=AccessTokenExpiredWarningUnauthenticated%2CRefreshin&CID=16f07a61-66a2-8801-6e98-5dbd2836e9b7&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjExMTIwNzMuMTMiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D"}, {"area": "Intercorp Retail", "tema": "Cadena de Suministro", "sol": "Participación Programa Negocios Competitivos", "fecha": "2026-06-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "No Aplica", "SIP": "Pendiente", "OE": "Pendiente", "PROMART": "Pendiente"}, "notas": "SPSA: Va con Esmeralda Corp.\nFAPE: Confirmó que no va con el programa\nOE, PRO, SIP: Pendiente confirmar", "link": ""}, {"area": "Intercorp Retail", "tema": "Packaging", "sol": "Enviar cuestionario a proveedores de MMPP", "fecha": "2026-06-30", "st": {"SPSA": "Parcial", "IRPHARMA": "Enviado", "RP": "No Aplica", "SIP": "No Aplica", "OE": "Pendiente", "PROMART": "Parcial"}, "notas": "FP: 83%\nSPSA: 18%\nPRO: 9%", "link": ""}, {"area": "Intercorp Retail", "tema": "Packaging", "sol": "Status de levantamiento de data", "fecha": "2026-06-30", "st": {"SPSA": "Parcial", "IRPHARMA": "Enviado", "RP": "No Aplica", "SIP": "No Aplica", "OE": "Pendiente", "PROMART": "Parcial"}, "notas": "FAPE: Cerrado\nPromart: Acaba de actualizar nuevos datos de packaging\nSPSA: Por actualizar\nOE: Pendiente enviar data de productos", "link": ""}, {"area": "Intercorp", "tema": "FEN", "sol": "Acciones FEN", "fecha": "2026-06-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Pendiente", "PROMART": "Parcial"}, "notas": "FAPE: Acciones si / Pendiente indicar montos y cantidades\nSPSA: Acciones si / Montos si\nReal Plaza: Acciones si / Pendiente indicar montos y cantidades\nPromart: Acciones si / Pendiente montos\nOechsle: Pendiente acciones y montos\nSIP: Pendiente acciones y montos", "link": ""}, {"area": "Intercorp Retail", "tema": "Presupuesto", "sol": "Confirmar aprobación de PPTO 2027", "fecha": "2026-06-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Pendiente", "RP": "Pendiente", "SIP": "Pendiente", "OE": "Enviado", "PROMART": "Pendiente"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Agua", "sol": "Iniciativas de reducción de consumo de agua", "fecha": "", "st": {"SPSA": "Parcial", "IRPHARMA": "Pendiente", "RP": "Pendiente", "SIP": "Enviado", "OE": "Pendiente", "PROMART": "Pendiente"}, "notas": "Validar con las UN que reportaron si son las únicas iniciativas", "link": ""}, {"area": "Intercorp Retail", "tema": "ELSA", "sol": "Levantamiento de encuestas ELSA", "fecha": "2026-06-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Pendiente", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Pendiente"}, "notas": "SPSA: Abril\nFAPE: 10/12\nRP: Nov\nSIP: 16/11\nOE: cierra 20/11\nPromart:", "link": ""}, {"area": "Intercorp Retail", "tema": "Reporte de Sostenibilidad", "sol": "Fotos para Reporte de Sostenibilidad", "fecha": "2026-01-08", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "No Aplica", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Informe Inversionistas", "sol": "Solicitud de indicadores 2025", "fecha": "2026-01-14", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "No Aplica"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Anemia Cero", "sol": "Lista de tiendas para tamizajes", "fecha": "2026-01-31", "st": {"SPSA": "Enviado", "IRPHARMA": "No Aplica", "RP": "Enviado", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "No Aplica"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Cadena de Suministro", "sol": "Lista de proveedores críticos a auditar", "fecha": "2026-01-31", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Cadena de Suministro", "sol": "Confirmación de auditorías realizadas", "fecha": "2026-01-31", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "RP esta validando homologación (validar fecha de cierre de checklist de homologacion)\nIFXP: 4/5 (1 cambio de proveedor)\nOE: 1/5 (2 programadas, 2 pendientes)", "link": ""}, {"area": "Intercorp Retail", "tema": "Comité", "sol": "Lámina Valor Compartido", "fecha": "2026-02-13", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Auditorías", "sol": "Auditorias Febrero", "fecha": "2026-02-28", "st": {"SPSA": "Enviado", "IRPHARMA": "No Aplica", "RP": "No Aplica", "SIP": "No Aplica", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Huella de Carbono", "sol": "Medición de la Huella Carbono", "fecha": "2026-03-31", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "Real Plaza ya realizó su verificación externa. A la espera de resultados. Confirmar resultados.\nSPSA para 3era sem de Mayo (ver.externa)\nFAPE para 4ta sem de Mayo (ver. externa)\nOE ya paso ver. interna y todo Ok. Observaciones con logistica, Aire CC., Contabilidad, Combustible. Fin de mayo cerrar observacioes. Luego, auditoría externa", "link": ""}, {"area": "Intercorp Retail", "tema": "Auditorías", "sol": "Auditorias Abril", "fecha": "2026-04-09", "st": {"SPSA": "Enviado", "IRPHARMA": "No Aplica", "RP": "Enviado", "SIP": "No Aplica", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "ELSA", "sol": "Comunicar nuevos precios ELSA", "fecha": "2026-04-15", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Reporte de Sostenibilidad", "sol": "Reporte de Sostenbilidad Fase 1", "fecha": "2026-04-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "No Aplica"}, "notas": "Falta 1 evidencia de packaging", "link": ""}, {"area": "Intercorp Retail", "tema": "Reporte de Sostenibilidad", "sol": "Reporte de Sostenbilidad Fase 2", "fecha": "2026-04-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "No Aplica"}, "notas": "Real Plaza: Follow up de area de Lupe.", "link": ""}, {"area": "Intercorp Retail", "tema": "Plan de Sostenibilidad", "sol": "Planes de Sostenibilidad 2026", "fecha": "2026-04-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Anemia Cero", "sol": "Coordinación de tiendas", "fecha": "2026-04-30", "st": {"SPSA": "Enviado", "IRPHARMA": "No Aplica", "RP": "Enviado", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "No Aplica"}, "notas": "SPSA: Confirmar asistencia de Camila / Pedir tiendas pendientes\nReal Plaza: Confirmar pendientes de fechas", "link": ""}, {"area": "Intercorp Retail", "tema": "DEI", "sol": "Censo", "fecha": "2026-06-30", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Transición", "sol": "Pendientes:\n- One Promart (Confirmación de cambios y acceso a base de datos)\n- Status Packaging (Continuación de recopilación de data)\n- Squads HdC Final (Presentación con resultados finales)\n- Evaluacioes ASG de proveedores críticos (Reactivación de equipo comercial)\n- Planes de Mejora de Proveedores (Cartones Lo Maximo)\n- Residuos: Revisión de bajada de % de reciclaje\n- Status Vivienda Digna\n- Status Huella de Carbono\n- Status Censo\n- Status Capacitaciones a Proveedores\n- Status Encuesta ELSA", "fecha": "2026-06-30", "st": {"SPSA": "No Aplica", "IRPHARMA": "No Aplica", "RP": "No Aplica", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Intercorp", "sol": "Vive tu Futuro", "fecha": "2026-07-17", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "FEN", "sol": "Activación Donación", "fecha": "2026-07-31", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "No Aplica", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "No Aplica"}, "notas": "SPSA: Solo donaciones reactivas\nFAPE: Pendiente", "link": ""}, {"area": "Intercorp Retail", "tema": "Heladas", "sol": "Activación", "fecha": "2026-07-31", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "Enviado", "OE": "Enviado", "PROMART": "Enviado"}, "notas": "", "link": ""}, {"area": "Intercorp Retail", "tema": "Reporte de Sostenibilidad", "sol": "Validación de indicadores", "fecha": "2026-08-10", "st": {"SPSA": "Enviado", "IRPHARMA": "Enviado", "RP": "Enviado", "SIP": "No Aplica", "OE": "No Aplica", "PROMART": "No Aplica"}, "notas": "", "link": ""}]};
+const SNAPSHOT_DATE = "27 nov 2026";
+
+/* ============ CONFIGURACIÓN ============ */
+const EXCEL_FILE = "seguimiento.xlsx";
+const SHEET_HINT = "Seguimiento";
+// Nombres con que aparece cada UN en las notas (para mostrar solo sus notas al filtrar)
+const ALIASES = {
+  SPSA:["SPSA"], IRPHARMA:["IRPHARMA","FAPE","IFXP","FP","INRETAIL PHARMA"], RP:["RP","REAL PLAZA"],
+  SIP:["SIP"], OE:["OE","OECHSLE"], PROMART:["PROMART","PRO"]
+};
+const LEVELS = [[.8,"Excelente","#D7F0DE","#14643A"],[.6,"Muy bien","#E6F4D9","#3F6A12"],[.4,"Bien","#FFF0C2","#7A5800"],[.2,"Regular","#FFE4D3","#99420F"],[0,"Bajo","#FFD3CC","#A3260E"]];
+
+/* ============ ESTADO ============ */
+let DATA = null;
+const F = {un:null, est:"Abiertas", tema:"", q:""};
+const open = new Set();
+const today = new Date(); today.setHours(0,0,0,0);
+
+/* ============ UTILIDADES ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => String(s??"").normalize("NFD").replace(/[̀-ͯ]/g,"").trim().toLowerCase();
+const stKey = v => { const n=norm(v); if(n.startsWith("envi")) return "Enviado"; if(n.startsWith("parc")) return "Parcial"; if(n.startsWith("pend")) return "Pendiente"; if(n.includes("aplica")||n==="na"||n==="n/a") return "NA"; return ""; };
+const stLabel = k => k==="NA" ? "No aplica" : k;
+const pctTxt = p => p==null ? "–" : Math.round(p*100)+"%";
+const level = p => p==null ? null : LEVELS.find(l=>p>=l[0]);
+const fmtDate = s => { if(!s) return "Sin fecha"; const [y,m,d]=s.split("-"); return `${d}/${m}/${y}`; };
+const parseD = s => { if(!s) return null; const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const longDate = d => `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}`;
+
+function rowStatus(r){ // Abierta si alguna UN tiene Pendiente o Parcial
+  return r.uns.some(u=>["Pendiente","Parcial"].includes(r.st[u])) ? "Abierta" : "Cerrada";
+}
+function avance(rows, uns){
+  let e=0,p=0,pe=0;
+  rows.forEach(r=>uns.forEach(u=>{const s=r.st[u]; if(s==="Enviado")e++; else if(s==="Parcial")p++; else if(s==="Pendiente")pe++;}));
+  const den=e+p+pe; return {pct: den? (e+.5*p)/den : null, e, p, pe};
+}
+function notesFor(r, un){
+  if(!r.notas) return "";
+  if(!un) return r.notas;
+  const al = (ALIASES[un]||[un]).map(norm);
+  const lines = r.notas.split(/\n/).filter(l=>{
+    const head = norm(l.split(":")[0]);
+    return head.split(/[,/ ]+/).some(t=>al.includes(t)) || al.includes(head);
+  });
+  return lines.join("\n");
+}
+
+/* ============ LECTOR DE EXCEL (sin librerías) ============ */
+async function unzip(buf){
+  const dv=new DataView(buf), u8=new Uint8Array(buf); let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--) if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  if(eocd<0) throw new Error("No es un .xlsx válido");
+  const n=dv.getUint16(eocd+10,true); let p=dv.getUint32(eocd+16,true); const files={};
+  for(let i=0;i<n;i++){
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true);
+    const fl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+fl));
+    files[name]={method,csize,off}; p+=46+fl+xl+cl;
+  }
+  return async name=>{
+    const f=files[name]; if(!f) return null;
+    const lfl=dv.getUint16(f.off+26,true), lxl=dv.getUint16(f.off+28,true);
+    const data=u8.subarray(f.off+30+lfl+lxl, f.off+30+lfl+lxl+f.csize);
+    if(f.method===0) return new TextDecoder().decode(data);
+    const ds=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return await new Response(ds).text();
+  };
+}
+const xml = s => new DOMParser().parseFromString(s,"application/xml");
+const colIdx = ref => { const m=ref.match(/^[A-Z]+/)[0]; let n=0; for(const c of m) n=n*26+c.charCodeAt(0)-64; return n-1; };
+const tx = el => Array.from(el.getElementsByTagName("t")).map(t=>t.textContent).join("");
+
+async function readXlsx(buf){
+  const get=await unzip(buf);
+  const wb=xml(await get("xl/workbook.xml"));
+  const rels=xml(await get("xl/_rels/workbook.xml.rels"));
+  const relMap={}; Array.from(rels.getElementsByTagName("Relationship")).forEach(r=>relMap[r.getAttribute("Id")]=r.getAttribute("Target"));
+  const ssTxt=await get("xl/sharedStrings.xml");
+  const ss= ssTxt ? Array.from(xml(ssTxt).getElementsByTagName("si")).map(tx) : [];
+  const sheets=Array.from(wb.getElementsByTagName("sheet")).map(s=>({name:s.getAttribute("name"), rid:s.getAttribute("r:id")||s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id")}));
+  sheets.sort((a,b)=>(b.name.includes(SHEET_HINT))-(a.name.includes(SHEET_HINT)));
+  for(const sh of sheets){
+    let t=relMap[sh.rid]; if(!t) continue; t=t.replace(/^\//,""); if(!t.startsWith("xl/")) t="xl/"+t;
+    const doc=xml(await get(t)); const grid=[]; const hl={};
+    const relPath=t.replace(/([^/]+)$/,"_rels/$1.rels"); const srTxt=await get(relPath); const sRel={};
+    if(srTxt) Array.from(xml(srTxt).getElementsByTagName("Relationship")).forEach(r=>sRel[r.getAttribute("Id")]=r.getAttribute("Target"));
+    Array.from(doc.getElementsByTagName("hyperlink")).forEach(h=>{
+      const id=h.getAttribute("r:id")||h.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+      if(id&&sRel[id]) hl[h.getAttribute("ref").split(":")[0]]=sRel[id];
+    });
+    Array.from(doc.getElementsByTagName("row")).forEach(row=>{
+      const ri=+row.getAttribute("r")-1; const arr=grid[ri]=[];
+      Array.from(row.getElementsByTagName("c")).forEach(c=>{
+        const type=c.getAttribute("t"), v=c.getElementsByTagName("v")[0];
+        let val=null;
+        if(type==="s") val=ss[+v?.textContent];
+        else if(type==="inlineStr") val=tx(c);
+        else if(v) val = (type==="str"||type==="b"||type==="e") ? v.textContent : Number(v.textContent);
+        const ref=c.getAttribute("r");
+        if(hl[ref] && !/^https?:/i.test(String(val??""))) val=hl[ref];
+        arr[colIdx(ref)]=val;
+      });
+    });
+    const parsed=fromGrid(grid); if(parsed) return parsed;
+  }
+  throw new Error("No encontré una hoja con la columna 'Solicitud'");
+}
+function fromGrid(grid){
+  const hr=grid.findIndex(r=>r&&r.some(v=>norm(v)==="solicitud")); if(hr<0) return null;
+  const H=grid[hr].map(norm), find=(...k)=>H.findIndex(h=>h&&k.some(x=>h.startsWith(x)));
+  const cA=find("area"), cT=find("tematica"), cS=find("solicitud"), cF=find("fecha"), cE=find("estado"), cN=find("nota"), cR=find("responsable"), cL=find("link","enlace");
+  const unCols=[]; for(let i=cF+1;i<H.length;i++){ if([cE,cN,cR,cL].includes(i)) break; if(H[i]) unCols.push(i); }
+  const uns=unCols.map(i=>String(grid[hr][i]).trim());
+  const rows=[];
+  for(let i=hr+1;i<grid.length;i++){
+    const r=grid[i]; if(!r||!r[cS]||!String(r[cS]).trim()) continue;
+    let f=r[cF], fecha="";
+    if(typeof f==="number"){ const d=new Date(Date.UTC(1899,11,30)+Math.round(f)*864e5); fecha=d.toISOString().slice(0,10); }
+    else if(f){ const m=String(f).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m) fecha=`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`; }
+    const st={}; unCols.forEach((c,k)=>st[uns[k]]=r[c]??"");
+    rows.push({area:r[cA]??"", tema:String(r[cT]??"").trim(), sol:String(r[cS]).trim(), fecha, st, notas:String(r[cN]??"").trim(), resp:cR>=0?String(r[cR]??"").trim():"", link:cL>=0?String(r[cL]??"").trim():""});
+  }
+  return {uns, rows};
+}
+
+function prepare(raw){
+  const uns=raw.uns;
+  const rows=raw.rows.map((r,i)=>{ const st={}; uns.forEach(u=>st[u]=stKey(r.st[u])); return {...r, id:i, uns, st}; });
+  rows.forEach(r=>r.estado=rowStatus(r));
+  // Solo solicitudes abiertas: las cerradas no se muestran ni cuentan
+  return {uns, rows: rows.filter(r=>r.estado==="Abierta")};
+}
+
+/* ============ FILTROS ============ */
+function visible(){
+  return DATA.rows.filter(r=>{
+    if(F.un && r.st[F.un]==="NA") return false;
+    if(F.un){
+      const s=r.st[F.un];
+      if(F.est==="Abiertas" && !["Pendiente","Parcial"].includes(s)) return false;
+      if(F.est==="Cerradas" && ["Pendiente","Parcial"].includes(s)) return false;
+    } else {
+      if(F.est==="Abiertas" && r.estado!=="Abierta") return false;
+      if(F.est==="Cerradas" && r.estado!=="Cerrada") return false;
+    }
+    if(F.tema && r.tema!==F.tema) return false;
+    if(F.q){ const q=norm(F.q); if(!norm(r.sol+" "+r.tema+" "+r.notas+" "+r.resp).includes(q)) return false; }
+    return true;
+  }).sort((a,b)=>(a.fecha||"9999").localeCompare(b.fecha||"9999"));
+}
+// Base para KPIs y barras: respeta temática y búsqueda, ignora estado (para que el % no salga siempre 0 o 100)
+function base(){
+  return DATA.rows.filter(r=>{
+    if(F.tema && r.tema!==F.tema) return false;
+    if(F.q){ const q=norm(F.q); if(!norm(r.sol+" "+r.tema+" "+r.notas+" "+r.resp).includes(q)) return false; }
+    return true;
+  });
+}
+
+/* ============ RENDER ============ */
+function renderFilters(){
+  $("#unChips").innerHTML = [null,...DATA.uns].map(u=>`<button class="chip ${F.un===u?"on":""}" data-un="${u??""}">${u??"Todas"}</button>`).join("");
+  const temas=[...new Set(DATA.rows.map(r=>r.tema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+  $("#tema").innerHTML = `<option value="">Todas</option>`+temas.map(t=>`<option ${F.tema===t?"selected":""}>${esc(t)}</option>`).join("");
+}
+
+function renderKpis(){
+  const b=base(), uns=F.un?[F.un]:DATA.uns;
+  const rowsUN = F.un ? b.filter(r=>r.st[F.un]!=="NA") : b;
+  const av=avance(rowsUN, uns), lv=level(av.pct);
+  const openRows = rowsUN.filter(r=>F.un ? ["Pendiente","Parcial"].includes(r.st[F.un]) : r.estado==="Abierta");
+  const venc = openRows.filter(r=>{const d=parseD(r.fecha); return d && d<today;});
+  $("#kpis").innerHTML = `
+    <div class="kpi hero"><div class="k-lbl">Avance ${F.un?F.un:"global"}</div>
+      <div class="k-val">${pctTxt(av.pct)}${lv?`<span class="lvl">${lv[1]}</span>`:""}</div>
+      <div class="k-sub">${av.e} enviadas · ${av.p} parciales · ${av.pe} pendientes</div></div>
+    <div class="kpi"><div class="k-lbl">Solicitudes abiertas</div>
+      <div class="k-val">${openRows.length}</div><div class="k-sub">${F.un?"con entregas pendientes o parciales de "+F.un:"con al menos una UN pendiente o parcial"}</div></div>
+    <div class="kpi"><div class="k-lbl">Entregas por completar</div>
+      <div class="k-val">${av.pe+av.p}</div><div class="k-sub">${av.pe} pendientes + ${av.p} parciales</div></div>
+    <div class="kpi"><div class="k-lbl">Abiertas con fecha vencida</div>
+      <div class="k-val" style="color:${venc.length?"var(--pen-tx)":"var(--env-tx)"}">${venc.length}</div><div class="k-sub">fecha límite anterior a hoy</div></div>`;
+}
+
+function renderUnBars(){
+  const b=base();
+  $("#unBars").innerHTML = DATA.uns.map(u=>{
+    const av=avance(b,[u]), lv=level(av.pct);
+    const tip=`${u}: ${pctTxt(av.pct)}${lv?" ("+lv[1]+")":""}\n${av.e} enviadas · ${av.p} parciales · ${av.pe} pendientes`;
+    return `<div class="unbar ${F.un===u?"on":""}" data-un="${u}" data-tip="${esc(tip)}">
+      <span class="nm">${u}</span>
+      <div class="track"><div class="fill" style="width:${(av.pct??0)*100}%"></div></div>
+      <span class="meta">${lv?`<span class="lvl" style="background:${lv[2]};color:${lv[3]};margin:0">${lv[1]}</span>`:""}<span class="pct">${pctTxt(av.pct)}</span></span>
+    </div>`;
+  }).join("");
+}
+
+function renderTemaBars(){
+  const b=base(), uns=F.un?[F.un]:DATA.uns, agg={};
+  b.forEach(r=>uns.forEach(u=>{const s=r.st[u]; if(s==="Pendiente"||s==="Parcial"){ (agg[r.tema]??={pe:0,p:0}); s==="Pendiente"?agg[r.tema].pe++:agg[r.tema].p++; }}));
+  const list=Object.entries(agg).sort((a,b)=>(b[1].pe+b[1].p)-(a[1].pe+a[1].p));
+  const max=Math.max(1,...list.map(([,v])=>v.pe+v.p));
+  $("#temaSub").textContent = `Entregas pendientes y parciales${F.un?" de "+F.un:""}, por temática. Toca una para filtrar.`;
+  $("#temaBars").innerHTML = list.length ? list.map(([t,v])=>`
+    <div class="temabar" data-tema="${esc(t)}" data-tip="${esc(t+"\n"+v.pe+" pendientes · "+v.p+" parciales")}">
+      <span class="tnm">${esc(t)}</span>
+      <div class="stack" style="width:${(v.pe+v.p)/max*100}%">
+        ${v.pe?`<div class="seg" style="flex:${v.pe};background:var(--pen-dot)"></div>`:""}
+        ${v.p?`<div class="seg" style="flex:${v.p};background:var(--par-dot)"></div>`:""}
+      </div>
+      <span class="n">${v.pe+v.p}</span>
+    </div>`).join("") : `<div class="empty">Sin entregas pendientes 🎉</div>`;
+}
+
+function renderTable(){
+  const rows=visible();
+  $("#tblSub").textContent = `${rows.length} solicitud${rows.length===1?"":"es"} abierta${rows.length===1?"":"s"}${F.un?" para "+F.un:""} · ordenadas por fecha límite. Las solicitudes cerradas no se muestran.`;
+  const hasLink=DATA.rows.some(r=>r.link), hasResp=DATA.rows.some(r=>r.resp);
+  let h=`<thead><tr><th>Solicitud</th><th>Fecha límite</th>${hasResp?"<th>Responsable</th>":""}${DATA.uns.map(u=>`<th class="u ${F.un===u?"on":""}" data-un="${u}">${u}</th>`).join("")}<th></th></tr></thead><tbody>`;
+  if(!rows.length) h+=`<tr><td colspan="${DATA.uns.length+4}" class="empty">No hay solicitudes con estos filtros.</td></tr>`;
+  rows.forEach(r=>{
+    const d=parseD(r.fecha), late=d&&d<today&&(F.un?["Pendiente","Parcial"].includes(r.st[F.un]):r.estado==="Abierta");
+    const nts=notesFor(r,F.un);
+    h+=`<tr>
+      <td><div class="tema">${esc(r.tema)}</div><div class="sol">${esc(r.sol)}</div>${r.link?`<a class="link" href="${esc(r.link)}" target="_blank" rel="noopener">Reportar aquí ↗</a>`:""}</td>
+      <td class="fecha">${fmtDate(r.fecha)}<br>${late?`<span class="tag venc">Vencida</span>`:r.estado==="Cerrada"?`<span class="tag ok">Cerrada</span>`:""}</td>
+      ${hasResp?`<td class="fecha">${esc(r.resp)}</td>`:""}
+      ${DATA.uns.map(u=>{const s=r.st[u]; const un=notesFor(r,u); const tip=`${u} · ${s?stLabel(s):"Sin dato"}${un&&un!==r.notas?"\n"+un:""}`;
+        return `<td><span class="st ${s||"NA"} ${F.un&&F.un!==u?"dim":""}" data-tip="${esc(tip)}">${s?stLabel(s):"–"}</span></td>`;}).join("")}
+      <td>${nts?`<button class="notes-btn" data-id="${r.id}">${open.has(r.id)?"Ocultar":"Notas"}</button>`:""}</td>
+    </tr>`;
+    if(open.has(r.id)&&nts) h+=`<tr class="notes-row"><td colspan="${DATA.uns.length+4}"><div class="nt">${esc(nts)}</div></td></tr>`;
+  });
+  $("#tbl").innerHTML=h+"</tbody>";
+}
+
+function render(){ renderFilters(); renderKpis(); renderUnBars(); renderTemaBars(); renderTable(); }
+
+/* ============ EVENTOS ============ */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-un],[data-est],[data-tema],.notes-btn"); if(!t) return;
+  if(t.classList.contains("notes-btn")){ const id=+t.dataset.id; open.has(id)?open.delete(id):open.add(id); renderTable(); return; }
+  if(t.dataset.un!==undefined){ const u=t.dataset.un||null; F.un = (F.un===u && t.closest("#unBars,#tbl")) ? null : u; }
+  if(t.dataset.est) F.est=t.dataset.est;
+  if(t.dataset.tema!==undefined) F.tema = F.tema===t.dataset.tema ? "" : t.dataset.tema;
+  render();
+});
+$("#tema").addEventListener("change",e=>{F.tema=e.target.value; render();});
+$("#q").addEventListener("input",e=>{F.q=e.target.value; renderKpis(); renderUnBars(); renderTemaBars(); renderTable();});
+$("#clear").addEventListener("click",()=>{F.un=null;F.est="Abiertas";F.tema="";F.q="";$("#q").value="";render();});
+$("#btnLoad").addEventListener("click",()=>$("#file").click());
+$("#file").addEventListener("change",async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{ DATA=prepare(await readXlsx(await f.arrayBuffer())); setSource(`Vista previa con <b>${esc(f.name)}</b> (solo en tu navegador; para publicarlo súbelo como seguimiento.xlsx).`, new Date()); render(); }
+  catch(err){ alert("No pude leer ese Excel: "+err.message); }
+  e.target.value="";
+});
+
+// Tooltip
+const tip=$("#tip");
+document.addEventListener("mousemove",e=>{
+  const t=e.target.closest("[data-tip]");
+  if(!t){tip.style.opacity=0;return;}
+  tip.textContent=t.dataset.tip; tip.style.opacity=1;
+  const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-10), y=Math.min(e.clientY+14, innerHeight-tip.offsetHeight-10);
+  tip.style.left=x+"px"; tip.style.top=y+"px";
+});
+
+/* ============ IMAGEN PARA CORREO (dibujada en canvas, sin librerías) ============ */
+let imgBlob=null;
+const LOGO_IR_IMG=new Image(); LOGO_IR_IMG.src=document.querySelector(".brand img").src;
+const LOGO_UN_IMG=new Image(); LOGO_UN_IMG.src=document.querySelector(".unlogos").src;
+function wrapLines(ctx,text,maxW,maxLines){
+  const words=String(text).replace(/\s+/g," ").split(" "), lines=[]; let cur="";
+  for(const w of words){ const t=cur?cur+" "+w:w; if(ctx.measureText(t).width>maxW && cur){ lines.push(cur); cur=w; } else cur=t; }
+  if(cur) lines.push(cur);
+  if(lines.length>maxLines){ lines.length=maxLines; let l=lines[maxLines-1]; while(ctx.measureText(l+"…").width>maxW && l.length) l=l.slice(0,-1); lines[maxLines-1]=l+"…"; }
+  return lines;
+}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
+function buildImage(){
+  const rows=visible(), uns=DATA.uns, b=base();
+  const W=1100, S=2, PAD=28, FONT=getComputedStyle(document.body).fontFamily;
+  const colSol=380, colFecha=90, colU=(W-PAD*2-colSol-colFecha)/uns.length;
+  const meas=document.createElement("canvas").getContext("2d"); meas.font=`600 13px ${FONT}`;
+  const rowH=rows.map(r=>{const n=wrapLines(meas,r.sol,colSol-16,2).length; return 22+n*17;});
+  const H= 96 + 108 + 44 + rowH.reduce((a,c)=>a+c,0) + (rows.length?0:50) + 64 + 64;
+  const cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
+  const c=cv.getContext("2d"); c.scale(S,S);
+  c.fillStyle="#fff"; c.fillRect(0,0,W,H);
+  // Header
+  c.fillStyle="#0B2A8A"; c.fillRect(0,0,W,80);
+  const lw=LOGO_IR_IMG.naturalWidth*(20/LOGO_IR_IMG.naturalHeight); c.drawImage(LOGO_IR_IMG,PAD,14,lw,20);
+  c.fillStyle="rgba(255,255,255,.75)"; c.font=`600 11px ${FONT}`; c.fillText("SOSTENIBILIDAD",PAD+lw+12,29);
+  c.fillStyle="#fff"; c.font=`700 22px ${FONT}`;
+  c.fillText(F.un?`Pendientes Sostenibilidad · ${F.un} 2026`:"Pendientes Sostenibilidad · UN 2026",PAD,58);
+  c.textAlign="right"; c.font=`600 13px ${FONT}`; c.fillText(`Corte al ${longDate(new Date())}`,W-PAD,58); c.textAlign="left";
+  // UN tiles
+  let y=96; const tw=(W-PAD*2-(uns.length-1)*10)/uns.length;
+  uns.forEach((u,i)=>{
+    const x=PAD+i*(tw+10), av=avance(b,[u]), lv=level(av.pct), sel=F.un===u;
+    rr(c,x,y,tw,92,10); c.fillStyle=sel?"#E8ECF8":"#F5F6FA"; c.fill();
+    if(sel){c.strokeStyle="#0B2A8A";c.lineWidth=2;c.stroke();}
+    c.fillStyle="#4A5570"; c.font=`700 12px ${FONT}`; c.fillText(u,x+12,y+22);
+    c.fillStyle="#14203B"; c.font=`700 26px ${FONT}`; c.fillText(pctTxt(av.pct),x+12,y+54);
+    if(lv){ c.font=`700 10px ${FONT}`; const w=c.measureText(lv[1]).width+14; rr(c,x+tw-w-10,y+10,w,18,9); c.fillStyle=lv[2]; c.fill(); c.fillStyle=lv[3]; c.fillText(lv[1],x+tw-w-3,y+23); }
+    c.fillStyle="#E3E6EE"; rr(c,x+12,y+64,tw-24,6,3); c.fill();
+    c.fillStyle="#0B2A8A"; rr(c,x+12,y+64,(tw-24)*(av.pct??0),6,3); c.fill();
+    c.fillStyle="#7A8399"; c.font=`11px ${FONT}`; c.fillText(`${av.pe} pend. · ${av.p} parc.`,x+12,y+84);
+  });
+  // Table header
+  y+=108; c.fillStyle="#0E1240"; c.fillRect(PAD,y,W-PAD*2,32);
+  c.fillStyle="#fff"; c.font=`700 11px ${FONT}`;
+  c.fillText("SOLICITUD",PAD+10,y+20); c.fillText("FECHA LÍMITE",PAD+colSol+4,y+20);
+  c.textAlign="center"; uns.forEach((u,i)=>c.fillText(u,PAD+colSol+colFecha+colU*i+colU/2,y+20)); c.textAlign="left";
+  y+=36;
+  const COL={Enviado:["#D7F0DE","#14643A"],Parcial:["#FFF0C2","#7A5800"],Pendiente:["#FFDCCF","#A3360E"],NA:["#EDEFF3","#6B7385"]};
+  rows.forEach((r,ri)=>{
+    const h=rowH[ri];
+    if(ri%2){c.fillStyle="#FAFBFD";c.fillRect(PAD,y-2,W-PAD*2,h);}
+    c.fillStyle="#7A8399"; c.font=`700 10px ${FONT}`; c.fillText(String(r.tema).toUpperCase(),PAD+10,y+12);
+    c.fillStyle="#14203B"; c.font=`600 13px ${FONT}`;
+    wrapLines(c,r.sol,colSol-16,2).forEach((l,k)=>c.fillText(l,PAD+10,y+29+k*17));
+    const d=parseD(r.fecha), late=d&&d<today&&r.estado==="Abierta";
+    c.fillStyle=late?"#A3360E":"#4A5570"; c.font=`${late?700:400} 12px ${FONT}`; c.fillText(fmtDate(r.fecha),PAD+colSol+4,y+h/2+2);
+    uns.forEach((u,i)=>{
+      const s=r.st[u]||"NA", [bg,fg]=COL[s], x=PAD+colSol+colFecha+colU*i+4, cy=y+h/2-13;
+      c.globalAlpha = F.un&&F.un!==u ? .3 : 1;
+      rr(c,x,cy,colU-8,24,6); c.fillStyle=bg; c.fill();
+      c.fillStyle=fg; c.font=`600 11px ${FONT}`; c.textAlign="center"; c.fillText(r.st[u]?stLabel(s):"–",x+(colU-8)/2,cy+16); c.textAlign="left";
+      c.globalAlpha=1;
+    });
+    c.strokeStyle="#EEF0F5"; c.lineWidth=1; c.beginPath(); c.moveTo(PAD,y+h-2); c.lineTo(W-PAD,y+h-2); c.stroke();
+    y+=h;
+  });
+  if(!rows.length){ c.fillStyle="#7A8399"; c.font=`14px ${FONT}`; c.fillText("Sin solicitudes pendientes con estos filtros.",PAD+10,y+28); y+=50; }
+  // Footer
+  y+=22; c.fillStyle="#7A8399"; c.font=`12px ${FONT}`;
+  c.fillText("Solo solicitudes abiertas. Avance = (Enviado + 0,5 × Parcial) ÷ (Enviado + Parcial + Pendiente). No aplica no cuenta.",PAD,y);
+  if(location.protocol.startsWith("http")){ c.fillStyle="#0B2A8A"; c.font=`600 12px ${FONT}`; c.fillText("Ver detalle y notas: "+location.href.split("#")[0],PAD,y+20); }
+  // Banda inferior con logos
+  c.fillStyle="#0B2A8A"; c.fillRect(0,H-56,W,56);
+  const uw=LOGO_UN_IMG.naturalWidth*(22/LOGO_UN_IMG.naturalHeight); c.drawImage(LOGO_UN_IMG,(W-uw)/2,H-39,uw,22);
+  return cv;
+}
+$("#btnImg").addEventListener("click",async()=>{
+  await document.fonts.ready; await Promise.all([LOGO_IR_IMG.decode(),LOGO_UN_IMG.decode()]).catch(()=>{});
+  const cv=buildImage();
+  $("#imgPrev").src=cv.toDataURL("image/png");
+  cv.toBlob(b=>imgBlob=b,"image/png");
+  $("#modalMsg").textContent="Usa los filtros del tablero (UN, estado) para cambiar lo que sale en la imagen.";
+  $("#modal").classList.add("show");
+});
+$("#btnClose").addEventListener("click",()=>$("#modal").classList.remove("show"));
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.remove("show");});
+$("#btnDown").addEventListener("click",()=>{
+  const a=document.createElement("a"); a.href=$("#imgPrev").src;
+  a.download=`status-solicitudes${F.un?"-"+F.un:""}-${new Date().toISOString().slice(0,10)}.png`; a.click();
+});
+$("#btnCopy").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.write([new ClipboardItem({"image/png":imgBlob})]); $("#modalMsg").textContent="✓ Imagen copiada. Pégala en el correo con Ctrl + V."; }
+  catch(e){ $("#modalMsg").textContent="Tu navegador no permitió copiar. Usa «Descargar PNG» y adjúntala."; }
+});
+
+/* ============ CARGA ============ */
+function setSource(html){ $("#source").innerHTML=html; }
+(async function init(){
+  $("#corte").textContent = "Hoy: "+longDate(new Date());
+  try{
+    const res=await fetch(EXCEL_FILE+"?v="+Date.now(),{cache:"no-store"});
+    if(!res.ok) throw new Error(res.status);
+    const lm=res.headers.get("last-modified");
+    DATA=prepare(await readXlsx(await res.arrayBuffer()));
+    setSource(`Datos leídos de <b>${EXCEL_FILE}</b>${lm?` · archivo actualizado el ${longDate(new Date(lm))}`:""}.`);
+  }catch(e){
+    DATA=prepare(SNAPSHOT);
+    setSource(`Mostrando datos guardados en la página (${SNAPSHOT_DATE}). Para datos al día, sube <b>${EXCEL_FILE}</b> junto a este archivo.`);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
