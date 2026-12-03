@@ -117,6 +117,10 @@
   .tag{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:1px 6px;margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
   .tag.venc{background:var(--pen-bg);color:var(--pen-tx)}
   .tag.ok{background:var(--env-bg);color:var(--env-tx)}
+  .tag.alc{background:#EEE9FB;color:#5B3BB5;text-transform:none;letter-spacing:0;font-size:11px;margin:0 0 0 6px;vertical-align:1px}
+  .tag.exc{background:#FCE4F0;color:#A3125E}
+  tr.grp td{background:#F3F5FC;color:var(--navy);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid var(--line)}
+  tr.grp td span{color:var(--ink-3);font-weight:600;margin-left:6px}
   .notes-btn{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:12px;color:var(--navy);font-weight:600;white-space:nowrap}
   .notes-row td{background:#FAFBFD;padding:10px 14px 14px}
   .notes-row .nt{white-space:pre-line;font-size:13px;color:var(--ink-2);max-width:900px}
@@ -143,6 +147,44 @@
 
   @media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
   @media print{header .hdr-actions,.filters,.notes-btn{display:none}}
+
+  /* Modo edición */
+  .adminbar{background:#FFF7E0;border-bottom:1px solid #F0DFA8;position:sticky;top:0;z-index:30}
+  .adminbar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .adminbar .ab-title{font-weight:700;color:#7A5800}
+  .adminbar .ab-status{font-size:13px;color:var(--ink-2);margin-right:auto}
+  .abtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--navy)}
+  .abtn:hover{border-color:var(--navy)}
+  .abtn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .abtn.primary:disabled{opacity:.4;cursor:default}
+  .abtn.danger{color:#A3260E;border-color:#F3C4B8}
+  .abtn.sm{padding:4px 9px;font-size:12px}
+  .ab-check{font-size:13px;display:flex;gap:6px;align-items:center;color:var(--ink-2);cursor:pointer}
+  select.st-sel{appearance:none;-webkit-appearance:none;border:1px solid transparent;border-radius:6px;padding:5px 6px;font-size:12px;font-weight:600;text-align:center;text-align-last:center;cursor:pointer;min-width:84px;width:100%;font-family:inherit}
+  select.st-sel:hover{border-color:rgba(0,0,0,.25)}
+  select.st-sel.Enviado{background:var(--env-bg);color:var(--env-tx)}
+  select.st-sel.Parcial{background:var(--par-bg);color:var(--par-tx)}
+  select.st-sel.Pendiente{background:var(--pen-bg);color:var(--pen-tx)}
+  select.st-sel.NA{background:var(--na-bg);color:var(--na-tx);font-weight:500}
+  tr.closed td{opacity:.55}
+  .row-actions{display:flex;gap:4px;flex-wrap:wrap}
+  .modal .box.narrow{max-width:720px}
+  .form{padding:18px 20px;overflow:auto}
+  .form p{margin:0 0 10px;font-size:13px;color:var(--ink-2)}
+  .form ol{padding-left:18px;margin:4px 0 14px;font-size:13px;color:var(--ink-2)}
+  .form ol li{margin-bottom:3px}
+  .form .fg{margin-bottom:12px}
+  .form label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
+  .form input,.form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px}
+  .form textarea{min-height:64px;resize:vertical}
+  .form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ungrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .ungrid .unf{border:1px solid var(--line);border-radius:8px;padding:8px}
+  .ungrid .unf b{display:block;font-size:12px;margin-bottom:5px}
+  .quick{display:flex;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+  .form .err{color:#A3260E;font-size:13px;min-height:20px;margin-bottom:6px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#14203B;color:#fff;padding:11px 16px;border-radius:10px;font-size:13px;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -160,6 +202,15 @@
     </div>
   </div>
 </header>
+<div class="adminbar" id="adminbar" hidden><div class="wrap">
+  <span class="ab-title">✏️ Modo edición</span>
+  <span class="ab-status" id="abStatus"></span>
+  <label class="ab-check"><input type="checkbox" id="showClosed"> Ver cerradas</label>
+  <button class="abtn" id="abNew">+ Nuevo pendiente</button>
+  <button class="abtn" id="abXlsx">Descargar Excel</button>
+  <button class="abtn" id="abKey">🔑 Clave</button>
+  <button class="abtn primary" id="abSave" disabled>Guardar cambios</button>
+</div></div>
 <div class="source" id="sourceBar" hidden><div class="wrap" id="source"></div></div>
 
 <main class="wrap">
@@ -171,6 +222,10 @@
     <div class="f-group">
       <label>Estado</label>
       <div class="chips" id="estChips"></div>
+    </div>
+    <div class="f-group">
+      <label>Alcance</label>
+      <div class="chips" id="alcChips"></div>
     </div>
     <div class="f-group">
       <label for="tema">Temática</label>
@@ -215,11 +270,51 @@
   </section>
 
   <footer>
-    <b>¿Cómo se actualiza?</b> Actualiza tu Excel y súbelo al repositorio con el nombre <b>seguimiento.xlsx</b> (reemplazando el anterior). El tablero lo lee solo. Solo se muestran y cuentan las solicitudes abiertas. Avance = (Enviado + 0,5 × Parcial) ÷ (Enviado + Parcial + Pendiente).
+    Solo se muestran y cuentan las solicitudes abiertas. Avance = (Enviado + 0,5 × Parcial) ÷ (Enviado + Parcial + Pendiente).
   </footer>
 </main>
 
 <div id="tip"></div>
+<div class="toast" id="toast"></div>
+<datalist id="temasList"></datalist>
+<div class="modal" id="editModal"><div class="box narrow">
+  <div class="bar"><b id="edTitle">Nuevo pendiente</b><button class="btn" id="edClose">Cerrar</button></div>
+  <div class="form">
+    <div class="row2">
+      <div class="fg"><label for="edTema">Temática</label><input id="edTema" list="temasList" placeholder="Ej.: Cadena de Suministro"></div>
+      <div class="fg"><label for="edFecha">Fecha límite</label><input type="date" id="edFecha"></div>
+    </div>
+    <div class="fg"><label for="edSol">Solicitud *</label><textarea id="edSol" rows="2" placeholder="Ej.: Completar data de acciones FEN con montos"></textarea></div>
+    <div class="fg"><label>¿A qué UN aplica y en qué estado está?</label>
+      <div class="quick"><button class="abtn sm" data-q="Pendiente">Todas: Pendiente</button><button class="abtn sm" data-q="NA">Todas: No aplica</button></div>
+      <div class="ungrid" id="edUns"></div>
+    </div>
+    <div class="row2">
+      <div class="fg"><label for="edLink">Link para reportar</label><input id="edLink" placeholder="https://…sharepoint.com/…"></div>
+      <div class="fg"><label for="edArea">Área</label><input id="edArea"></div>
+    </div>
+    <div class="fg"><label for="edNotas">Notas (una línea por UN: «SPSA: …»)</label><textarea id="edNotas" placeholder="SPSA: enviado 15/10&#10;OE: falta registrar en el Excel"></textarea></div>
+    <div class="err" id="edErr"></div>
+    <div style="display:flex;gap:8px;align-items:center"><button class="abtn primary" id="edOk">Aplicar</button><button class="abtn" id="edCancel">Cancelar</button><button class="abtn danger" id="edDel" style="margin-left:auto">Eliminar</button></div>
+  </div>
+</div></div>
+<div class="modal" id="keyModal"><div class="box narrow">
+  <div class="bar"><b>Conectar con GitHub para guardar</b><button class="btn" id="keyClose">Cerrar</button></div>
+  <div class="form">
+    <p>Para guardar cambios, el dashboard necesita una <b>clave personal de GitHub</b> (token). Se guarda <b>solo en este navegador</b>; las UN no la ven ni pueden editar.</p>
+    <ol>
+      <li>En GitHub: tu foto → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+      <li>Nombre: «Dashboard pendientes». Vencimiento: 1 año.</li>
+      <li><b>Repository access</b> → <b>Only select repositories</b> → elige tu repositorio del dashboard.</li>
+      <li><b>Permissions</b> → <b>Contents</b> → <b>Read and write</b>.</li>
+      <li><b>Generate token</b>, cópialo y pégalo aquí abajo.</li>
+    </ol>
+    <div class="fg"><label for="keyRepo">Repositorio (usuario/nombre)</label><input id="keyRepo" placeholder="usuario/pendientes-sostenibilidad-un"></div>
+    <div class="fg"><label for="keyTok">Clave (token)</label><input id="keyTok" type="password" placeholder="github_pat_…" autocomplete="off"></div>
+    <div class="err" id="keyErr"></div>
+    <div style="display:flex;gap:8px"><button class="abtn primary" id="keyOk">Probar y guardar</button><button class="abtn danger" id="keyDel" style="margin-left:auto">Borrar clave de este navegador</button></div>
+  </div>
+</div></div>
 <div class="modal" id="modal">
   <div class="box">
     <div class="bar">
@@ -250,7 +345,7 @@ const LEVELS = [[.8,"Excelente","#D7F0DE","#14643A"],[.6,"Muy bien","#E6F4D9","#
 
 /* ============ ESTADO ============ */
 let DATA = null;
-const F = {un:null, est:"", tema:"", q:""};
+const F = {un:null, est:"", alc:"", tema:"", q:""};
 const open = new Set();
 const today = new Date(); today.setHours(0,0,0,0);
 
@@ -364,18 +459,267 @@ function fromGrid(grid){
   return {uns, rows};
 }
 
-function prepare(raw){
-  const uns=raw.uns;
-  const rows=raw.rows.map((r,i)=>{ const st={}; uns.forEach(u=>st[u]=stKey(r.st[u])); return {...r, id:i, uns, st}; });
-  rows.forEach(r=>r.estado=rowStatus(r));
-  // Solo solicitudes abiertas: las cerradas no se muestran ni cuentan
-  return {uns, rows: rows.filter(r=>r.estado==="Abierta")};
+/* ============ MODO EDICIÓN (solo con ?admin en el link) ============ */
+const DATA_FILE = "datos.json";
+const ADMIN = new URLSearchParams(location.search).has("admin");
+let STORE = null, SHA = null, DIRTY = 0, SHOW_CLOSED = false, ORIGIN = "", EDIT_ID = null;
+const uid = () => "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+function toStore(raw){ // desde Excel o datos de respaldo
+  return {uns: raw.uns, actualizado: "", rows: raw.rows.map((r,i)=>{
+    const st={}; raw.uns.forEach(u=>st[u]=stKey(r.st[u]));
+    return {id:"r"+(i+1), area:r.area||"", tema:r.tema||"", sol:r.sol||"", fecha:r.fecha||"", st, notas:r.notas||"", link:r.link||"", resp:r.resp||"", cerrada:false};
+  })};
 }
+function normalizeStore(s){
+  s.rows.forEach(r=>{ r.id=r.id||uid(); r.st=r.st||{}; s.uns.forEach(u=>r.st[u]=stKey(r.st[u])); ["area","tema","sol","fecha","notas","link","resp"].forEach(k=>r[k]=r[k]??""); r.cerrada=!!r.cerrada; });
+  return s;
+}
+function enrich(r, uns){
+  r.uns=uns;
+  r.ap=uns.filter(u=>["Enviado","Parcial","Pendiente"].includes(r.st[u]));
+  r.alc = r.ap.length===uns.length ? "todas" : r.ap.length===1 ? "exclusiva" : "algunas";
+  r.estado = (!r.cerrada && rowStatus(r)==="Abierta") ? "Abierta" : "Cerrada";
+  return r;
+}
+function derive(){
+  const uns=STORE.uns, all=STORE.rows.map(r=>enrich(r,uns));
+  DATA={uns, all, rows: all.filter(r=>r.estado==="Abierta")};
+}
+function serialize(){
+  return JSON.stringify({uns:STORE.uns, actualizado:new Date().toISOString(), rows:STORE.rows.map(r=>({
+    id:r.id, area:r.area, tema:r.tema, sol:r.sol, fecha:r.fecha,
+    st:Object.fromEntries(STORE.uns.map(u=>[u, r.st[u]||""])),
+    notas:r.notas, link:r.link, resp:r.resp, cerrada:!!r.cerrada
+  }))}, null, 2);
+}
+
+/* ---- GitHub ---- */
+function ghCfg(){
+  let repo=localStorage.getItem("ps_repo");
+  if(!repo && location.hostname.endsWith(".github.io")) repo=location.hostname.split(".")[0]+"/"+(location.pathname.split("/")[1]||location.hostname);
+  return {repo, tok: localStorage.getItem("ps_tok")};
+}
+function gh(path, opt={}){
+  const {repo,tok}=ghCfg();
+  return fetch(`https://api.github.com/repos/${repo}${path}`, {...opt, cache:"no-store", headers:{
+    "Accept":"application/vnd.github+json", "Authorization":`Bearer ${tok}`, "X-GitHub-Api-Version":"2022-11-28", ...(opt.headers||{})}});
+}
+const b64enc = s => { const b=new TextEncoder().encode(s); let bin=""; for(let i=0;i<b.length;i+=0x8000) bin+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(bin); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")), c=>c.charCodeAt(0)));
+
+async function loadData(){
+  const {tok}=ghCfg();
+  if(ADMIN && tok){
+    try{
+      const r=await gh(`/contents/${DATA_FILE}`);
+      if(r.ok){ const j=await r.json(); SHA=j.sha; STORE=normalizeStore(JSON.parse(b64dec(j.content))); ORIGIN="api"; return; }
+      if(r.status!==404) throw new Error("error "+r.status);
+    }catch(e){ toast("No pude leer desde GitHub ("+e.message+"). Revisa tu clave en 🔑 Clave.", true); }
+  }
+  try{ const r=await fetch(DATA_FILE+"?v="+Date.now(),{cache:"no-store"}); if(r.ok){ STORE=normalizeStore(await r.json()); ORIGIN="json"; return; } }catch(e){}
+  try{ const r=await fetch(EXCEL_FILE+"?v="+Date.now(),{cache:"no-store"}); if(r.ok){ STORE=toStore(await readXlsx(await r.arrayBuffer())); ORIGIN="xlsx"; return; } }catch(e){}
+  STORE=toStore(SNAPSHOT); ORIGIN="snapshot";
+}
+
+async function saveData(){
+  const {repo,tok}=ghCfg();
+  if(!tok||!repo){ openKey(); return; }
+  const btn=$("#abSave"); btn.disabled=true; $("#abStatus").textContent="Guardando…";
+  try{
+    if(!SHA){ const g=await gh(`/contents/${DATA_FILE}`); if(g.ok) SHA=(await g.json()).sha; else if(g.status!==404) throw g; }
+    const body={message:`Actualiza pendientes (${DIRTY} cambio${DIRTY===1?"":"s"})`, content:b64enc(serialize())};
+    if(SHA) body.sha=SHA;
+    const r=await gh(`/contents/${DATA_FILE}`, {method:"PUT", body:JSON.stringify(body)});
+    if(!r.ok) throw r;
+    SHA=(await r.json()).content.sha; DIRTY=0; ORIGIN="api";
+    toast("✓ Guardado en GitHub. Las UN verán los cambios en 1 a 2 minutos.");
+  }catch(e){
+    const st=e&&e.status;
+    toast(st===401 ? "La clave no es válida o ya venció. Actualízala en 🔑 Clave."
+      : (st===403||st===404) ? "La clave no tiene permiso para escribir en este repositorio (Contents: Read and write)."
+      : (st===409||st===422) ? "El archivo cambió en GitHub desde que abriste la página. Copia tus cambios, recarga (F5) y vuelve a hacerlos."
+      : "No se pudo guardar. Revisa tu conexión e inténtalo otra vez.", true);
+  }
+  updateAdminBar();
+}
+
+/* ---- Barra de edición ---- */
+function updateAdminBar(){
+  if(!ADMIN) return;
+  const {tok}=ghCfg();
+  const src = ORIGIN==="api"||ORIGIN==="json" ? "datos.json"
+    : ORIGIN==="xlsx" ? "Excel (1.ª vez)"
+    : "respaldo";
+  $("#abStatus").innerHTML = `<span title="Origen de los datos">${src}</span> · ${!tok?'<b style="color:#A3260E">Falta conectar tu clave</b>': DIRTY?`<b style="color:#A3360E">${DIRTY} cambio${DIRTY===1?"":"s"} sin guardar</b>`:"Todo guardado ✓"}`;
+  $("#abSave").disabled=!DIRTY;
+}
+function markDirty(msg){ DIRTY++; derive(); render(); updateAdminBar(); if(msg) toast(msg); }
+
+/* ---- Formulario de pendiente ---- */
+function openEdit(id){
+  EDIT_ID=id; const r=id?STORE.rows.find(x=>x.id===id):null;
+  $("#edTitle").textContent = r ? "Editar pendiente" : "Nuevo pendiente";
+  $("#edTema").value=r?.tema||""; $("#edSol").value=r?.sol||""; $("#edFecha").value=r?.fecha||"";
+  $("#edLink").value=r?.link||""; $("#edArea").value=r?.area||"Intercorp Retail"; $("#edNotas").value=r?.notas||"";
+  $("#temasList").innerHTML=[...new Set(STORE.rows.map(x=>x.tema).filter(Boolean))].sort().map(t=>`<option value="${esc(t)}">`).join("");
+  $("#edUns").innerHTML = STORE.uns.map(u=>{ const s=r?(r.st[u]||"NA"):"Pendiente";
+    return `<div class="unf"><b>${u}</b><select class="st-sel ${s}" data-edun="${u}">${["Pendiente","Parcial","Enviado","NA"].map(o=>`<option value="${o}" ${o===s?"selected":""}>${stLabel(o)}</option>`).join("")}</select></div>`; }).join("");
+  $("#edDel").hidden=!r; $("#edDel").textContent="Eliminar"; $("#edDel").dataset.armed="";
+  $("#edErr").textContent="";
+  $("#editModal").classList.add("show"); setTimeout(()=>$("#edSol").focus(),50);
+}
+function applyEdit(){
+  const sol=$("#edSol").value.trim();
+  if(!sol){ $("#edErr").textContent="Escribe la solicitud."; return; }
+  const st={}; document.querySelectorAll("[data-edun]").forEach(s=>st[s.dataset.edun]=s.value);
+  if(!Object.values(st).some(v=>v!=="NA")){ $("#edErr").textContent="Marca al menos una UN a la que aplique (que no diga «No aplica»)."; return; }
+  const vals={tema:$("#edTema").value.trim(), sol, fecha:$("#edFecha").value, link:$("#edLink").value.trim(), area:$("#edArea").value.trim(), notas:$("#edNotas").value.trim(), st};
+  if(EDIT_ID){ Object.assign(STORE.rows.find(x=>x.id===EDIT_ID), vals); }
+  else STORE.rows.push({id:uid(), resp:"", cerrada:false, ...vals});
+  $("#editModal").classList.remove("show");
+  markDirty(EDIT_ID ? "Cambios aplicados. Recuerda «Guardar cambios»." : "Pendiente agregado. Recuerda «Guardar cambios».");
+}
+
+/* ---- Clave de GitHub ---- */
+function openKey(){
+  const {repo,tok}=ghCfg();
+  $("#keyRepo").value=repo||""; $("#keyTok").value=tok||""; $("#keyErr").textContent="";
+  $("#keyModal").classList.add("show");
+}
+async function saveKey(){
+  const repo=$("#keyRepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\/$/,""), tok=$("#keyTok").value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ $("#keyErr").textContent="Escribe el repositorio como usuario/nombre-del-repositorio."; return; }
+  if(!tok){ $("#keyErr").textContent="Pega tu clave (empieza con github_pat_)."; return; }
+  $("#keyErr").textContent="Probando…";
+  try{
+    const r=await fetch(`https://api.github.com/repos/${repo}`,{headers:{Accept:"application/vnd.github+json",Authorization:`Bearer ${tok}`}});
+    if(r.status===401){ $("#keyErr").textContent="La clave no es válida. Cópiala de nuevo desde GitHub."; return; }
+    if(!r.ok){ $("#keyErr").textContent="No encuentro el repositorio o la clave no tiene acceso a él."; return; }
+  }catch(e){ $("#keyErr").textContent="No pude conectar con GitHub. Revisa tu internet."; return; }
+  localStorage.setItem("ps_repo",repo); localStorage.setItem("ps_tok",tok);
+  $("#keyModal").classList.remove("show");
+  if(!DIRTY){ await loadData(); derive(); render(); }
+  updateAdminBar(); toast("✓ Clave guardada en este navegador.");
+}
+
+/* ---- Exportar a Excel (.xlsx sin librerías) ---- */
+function crc32(u8){ let crc=0xFFFFFFFF; for(let i=0;i<u8.length;i++){ let c=(crc^u8[i])&0xFF; for(let k=0;k<8;k++) c=c&1?(c>>>1)^0xEDB88320:c>>>1; crc=(crc>>>8)^c; } return (crc^0xFFFFFFFF)>>>0; }
+function zipStore(files){
+  const enc=new TextEncoder(), parts=[], central=[]; let off=0;
+  files.forEach(f=>{
+    const name=enc.encode(f.name), data=enc.encode(f.data), crc=crc32(data);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(12,0x21,true);
+    lh.setUint32(14,crc,true); lh.setUint32(18,data.length,true); lh.setUint32(22,data.length,true); lh.setUint16(26,name.length,true);
+    parts.push(new Uint8Array(lh.buffer),name,data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(14,0x21,true);
+    ch.setUint32(16,crc,true); ch.setUint32(20,data.length,true); ch.setUint32(24,data.length,true); ch.setUint16(28,name.length,true); ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer),name);
+    off+=30+name.length+data.length;
+  });
+  const cd=central.reduce((a,b)=>a+b.length,0), end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cd,true); end.setUint32(16,off,true);
+  return new Blob([...parts,...central,new Uint8Array(end.buffer)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function buildXlsx(){
+  derive();
+  const uns=STORE.uns, SHEET="Seguimiento UN 2026";
+  const cols=["Área","Temática","Solicitud","Fecha límite",...uns,"Estado","Link","Notas"];
+  const xe=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"");
+  const L=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+  const STY={Enviado:4,Parcial:5,Pendiente:6,NA:7};
+  let xml=`<row r="1" ht="30" customHeight="1">${cols.map((c,i)=>`<c r="${L(i)}1" t="inlineStr" s="1"><is><t>${xe(c)}</t></is></c>`).join("")}</row>`;
+  STORE.rows.forEach((r,k)=>{
+    const n=k+2, cells=[], str=(i,v,s=2)=>cells.push(`<c r="${L(i)}${n}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${xe(v)}</t></is></c>`);
+    str(0,r.area); str(1,r.tema); str(2,r.sol);
+    if(r.fecha){ const d=parseD(r.fecha); cells.push(`<c r="${L(3)}${n}" s="3"><v>${Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(1899,11,30))/864e5)}</v></c>`); }
+    uns.forEach((u,j)=>{ const s=r.st[u]; if(s) str(4+j, stLabel(s), STY[s]); });
+    str(4+uns.length, r.estado, 3); str(5+uns.length, r.link); str(6+uns.length, r.notas);
+    xml+=`<row r="${n}">${cells.join("")}</row>`;
+  });
+  const last=`${L(cols.length-1)}${STORE.rows.length+1}`;
+  const widths=[16,20,46,13,...uns.map(()=>12),11,30,55];
+  const NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"', RNS='xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"', HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const bd='<border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border>';
+  const stx=f=>`<xf numFmtId="0" fontId="0" fillId="${f}" borderId="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>`;
+  const styles=`${HEAD}<styleSheet ${NS}><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>`+
+    `<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill("0B2A8A")}${fill("92D050")}${fill("FFFF66")}${fill("FF9966")}${fill("BFBFBF")}</fills>`+
+    `<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`+
+    `<cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>`+
+    `<xf numFmtId="0" fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>`+
+    `<xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`+
+    `<xf numFmtId="14" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>`+
+    `${stx(3)}${stx(4)}${stx(5)}${stx(6)}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const sheet=`${HEAD}<worksheet ${NS} ${RNS}><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`+
+    `<cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${xml}</sheetData><autoFilter ref="A1:${last}"/></worksheet>`;
+  const wb=`${HEAD}<workbook ${NS} ${RNS}><sheets><sheet name="${SHEET}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${SHEET}'!$A$1:$${last.replace(/(\d+)$/,"$$$1")}</definedName></definedNames></workbook>`;
+  return zipStore([
+    {name:"[Content_Types].xml", data:`${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`},
+    {name:"_rels/.rels", data:`${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+    {name:"xl/workbook.xml", data:wb},
+    {name:"xl/_rels/workbook.xml.rels", data:`${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+    {name:"xl/styles.xml", data:styles},
+    {name:"xl/worksheets/sheet1.xml", data:sheet},
+  ]);
+}
+function downloadXlsx(){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(buildXlsx());
+  a.download=`seguimiento-${new Date().toISOString().slice(0,10)}.xlsx`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+
+/* ---- Aviso flotante ---- */
+let toastT=null;
+function toast(msg, err){ const t=$("#toast"); t.textContent=msg; t.style.background=err?"#A3260E":"#14203B"; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"), err?7000:4000); }
+
+/* ---- Eventos de edición ---- */
+if(ADMIN){
+  document.addEventListener("change",e=>{
+    const s=e.target.closest("select[data-sun]"); if(s){
+      const r=STORE.rows.find(x=>x.id===s.dataset.id); r.st[s.dataset.sun]=s.value;
+      const before=r.estado; enrich(r,STORE.uns);
+      markDirty(before==="Abierta"&&r.estado==="Cerrada" ? "✓ Solicitud completada: pasó a cerradas (actívalas con «Ver cerradas»)." : "");
+      return;
+    }
+    const es=e.target.closest("select[data-edun]"); if(es) es.className="st-sel "+es.value;
+  });
+  document.addEventListener("click",e=>{
+    const a=e.target.closest("[data-act]"); if(!a) return;
+    const r=STORE.rows.find(x=>x.id===a.dataset.id);
+    if(a.dataset.act==="edit") openEdit(r.id);
+    if(a.dataset.act==="close"){ r.cerrada=true; markDirty("Solicitud cerrada. Recuerda «Guardar cambios»."); }
+    if(a.dataset.act==="reopen"){ r.cerrada=false; enrich(r,STORE.uns); markDirty(r.estado==="Abierta"?"Solicitud reabierta.":"Reabierta, pero ninguna UN tiene Pendiente o Parcial: cambia algún estado para que vuelva a aparecer."); }
+  });
+  $("#abNew").addEventListener("click",()=>openEdit(null));
+  $("#abSave").addEventListener("click",saveData);
+  $("#abXlsx").addEventListener("click",downloadXlsx);
+  $("#abKey").addEventListener("click",openKey);
+  $("#showClosed").addEventListener("change",e=>{SHOW_CLOSED=e.target.checked; renderTable();});
+  $("#edOk").addEventListener("click",applyEdit);
+  $("#edCancel").addEventListener("click",()=>$("#editModal").classList.remove("show"));
+  $("#edClose").addEventListener("click",()=>$("#editModal").classList.remove("show"));
+  $("#edDel").addEventListener("click",e=>{
+    const b=e.currentTarget;
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="¿Seguro? Clic otra vez para eliminar"; return; }
+    STORE.rows=STORE.rows.filter(x=>x.id!==EDIT_ID); $("#editModal").classList.remove("show"); markDirty("Pendiente eliminado. Recuerda «Guardar cambios».");
+  });
+  document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>document.querySelectorAll("[data-edun]").forEach(s=>{s.value=b.dataset.q; s.className="st-sel "+s.value;})));
+  $("#keyOk").addEventListener("click",saveKey);
+  $("#keyClose").addEventListener("click",()=>$("#keyModal").classList.remove("show"));
+  $("#keyDel").addEventListener("click",()=>{ localStorage.removeItem("ps_tok"); $("#keyTok").value=""; updateAdminBar(); $("#keyErr").textContent="Clave borrada de este navegador."; });
+  window.addEventListener("beforeunload",e=>{ if(DIRTY){ e.preventDefault(); e.returnValue=""; } });
+}
+
 
 /* ============ FILTROS ============ */
 function visible(){
-  return DATA.rows.filter(r=>{
-    if(F.un && r.st[F.un]==="NA") return false;
+  return (ADMIN&&SHOW_CLOSED ? DATA.all : DATA.rows).filter(r=>{
+    if(F.un && !r.ap.includes(F.un)) return false;
+    if(F.alc==="Compartidas" && r.alc==="exclusiva") return false;
+    if(F.alc==="Exclusivas" && r.alc!=="exclusiva") return false;
     if(F.est){
       if(F.un){ if(r.st[F.un]!==F.est) return false; }
       else if(!r.uns.some(u=>r.st[u]===F.est)) return false;
@@ -394,10 +738,23 @@ function base(){
   });
 }
 
+/* ============ ALCANCE: compartidas vs exclusivas ============ */
+function alcLabel(r){ return r.alc==="exclusiva" ? `Exclusiva ${r.ap[0]}` : r.alc==="algunas" ? `Aplica a ${r.ap.length} de ${r.uns.length} UN` : ""; }
+function alcTag(r){ const l=alcLabel(r); return l?`<span class="tag alc ${r.alc==="exclusiva"?"exc":""}" data-tip="${esc("Aplica a: "+r.ap.join(", "))}">${l}</span>`:""; }
+function groupsOf(rows){
+  const closed=rows.filter(r=>r.estado==="Cerrada"); rows=rows.filter(r=>r.estado!=="Cerrada");
+  const g = F.un
+    ? [["Compartidas con otras UN", rows.filter(r=>r.alc!=="exclusiva")], ["Exclusivas de "+F.un, rows.filter(r=>r.alc==="exclusiva")]]
+    : [["Compartidas · todas las UN", rows.filter(r=>r.alc==="todas")], ["Compartidas · algunas UN", rows.filter(r=>r.alc==="algunas")], ["Exclusivas de una UN", rows.filter(r=>r.alc==="exclusiva")]];
+  if(closed.length) g.push(["Cerradas", closed]);
+  return g.filter(x=>x[1].length);
+}
+
 /* ============ RENDER ============ */
 function renderFilters(){
   const DOT={Pendiente:"var(--pen-dot)",Parcial:"var(--par-dot)",Enviado:"var(--env-dot)"};
   $("#estChips").innerHTML = ["","Pendiente","Parcial","Enviado"].map(e=>`<button class="chip ${F.est===e?"on":""}" data-est="${e}">${e?`<span class="dot" style="background:${DOT[e]}"></span>`+e:"Todos"}</button>`).join("");
+  $("#alcChips").innerHTML = ["","Compartidas","Exclusivas"].map(a=>`<button class="chip ${F.alc===a?"on":""}" data-alc="${a}">${a||"Todas"}</button>`).join("");
   $("#unChips").innerHTML = [null,...DATA.uns].map(u=>`<button class="chip ${F.un===u?"on":""}" data-un="${u??""}">${u??"Todas"}</button>`).join("");
   const temas=[...new Set(DATA.rows.map(r=>r.tema).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
   $("#tema").innerHTML = `<option value="">Todas</option>`+temas.map(t=>`<option ${F.tema===t?"selected":""}>${esc(t)}</option>`).join("");
@@ -405,7 +762,7 @@ function renderFilters(){
 
 function renderKpis(){
   const b=base(), uns=F.un?[F.un]:DATA.uns;
-  const rowsUN = F.un ? b.filter(r=>r.st[F.un]!=="NA") : b;
+  const rowsUN = F.un ? b.filter(r=>r.ap.includes(F.un)) : b;
   const av=avance(rowsUN, uns), lv=level(av.pct);
   const openRows = rowsUN.filter(r=>F.un ? ["Pendiente","Parcial"].includes(r.st[F.un]) : r.estado==="Abierta");
   const venc = openRows.filter(r=>{const d=parseD(r.fecha); return d && d<today;});
@@ -414,7 +771,7 @@ function renderKpis(){
       <div class="k-val">${pctTxt(av.pct)}${lv?`<span class="lvl">${lv[1]}</span>`:""}</div>
       <div class="k-sub">${av.e} enviadas · ${av.p} parciales · ${av.pe} pendientes</div></div>
     <div class="kpi"><div class="k-lbl">Solicitudes abiertas</div>
-      <div class="k-val">${openRows.length}</div><div class="k-sub">${F.un?"con entregas pendientes o parciales de "+F.un:"con al menos una UN pendiente o parcial"}</div></div>
+      <div class="k-val">${openRows.length}</div><div class="k-sub">${(n=>n+(n===1?" compartida":" compartidas"))(openRows.filter(r=>r.alc!=="exclusiva").length)} · ${(n=>n+(n===1?" exclusiva":" exclusivas"))(openRows.filter(r=>r.alc==="exclusiva").length)}${F.un?" de "+F.un:""}</div></div>
     <div class="kpi"><div class="k-lbl">Entregas por completar</div>
       <div class="k-val">${av.pe+av.p}</div><div class="k-sub">${av.pe} pendientes + ${av.p} parciales</div></div>
     <div class="kpi"><div class="k-lbl">Abiertas con fecha vencida</div>
@@ -453,22 +810,29 @@ function renderTemaBars(){
 
 function renderTable(){
   const rows=visible();
-  $("#tblSub").textContent = `${rows.length} solicitud${rows.length===1?"":"es"} abierta${rows.length===1?"":"s"}${F.un?" para "+F.un:""}${F.est?" con estado "+F.est:""} · ordenadas por fecha límite. Las solicitudes cerradas no se muestran.`;
+  const nOpen=rows.filter(r=>r.estado==="Abierta").length;
+  $("#tblSub").textContent = `${nOpen} solicitud${nOpen===1?"":"es"} abierta${nOpen===1?"":"s"}${F.un?" para "+F.un:""}${F.est?" con estado "+F.est:""} · ordenadas por fecha límite.${ADMIN?" Cambia los estados directo en la tabla.":" Las solicitudes cerradas no se muestran."}`;
   const hasLink=DATA.rows.some(r=>r.link), hasResp=DATA.rows.some(r=>r.resp);
-  let h=`<thead><tr><th>Solicitud</th><th>Fecha límite</th>${hasResp?"<th>Responsable</th>":""}${DATA.uns.map(u=>`<th class="u ${F.un===u?"on":""}" data-un="${u}">${u}</th>`).join("")}<th></th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>Solicitud</th><th>Fecha límite</th>${hasResp?"<th>Responsable</th>":""}${DATA.uns.map(u=>`<th class="u ${F.un===u?"on":""}" data-un="${u}">${u}</th>`).join("")}<th></th>${ADMIN?"<th>Editar</th>":""}</tr></thead><tbody>`;
   if(!rows.length) h+=`<tr><td colspan="${DATA.uns.length+4}" class="empty">No hay solicitudes con estos filtros.</td></tr>`;
-  rows.forEach(r=>{
-    const d=parseD(r.fecha), late=d&&d<today&&(F.un?["Pendiente","Parcial"].includes(r.st[F.un]):r.estado==="Abierta");
+  const ncol=DATA.uns.length+(hasResp?4:3)+(ADMIN?1:0);
+  groupsOf(rows).forEach(([title,list])=>{
+  h+=`<tr class="grp"><td colspan="${ncol}">${esc(title)}<span>${list.length}</span></td></tr>`;
+  list.forEach(r=>{
+    const d=parseD(r.fecha), late=d&&d<today&&r.estado==="Abierta"&&(!F.un||["Pendiente","Parcial"].includes(r.st[F.un]));
     const nts=notesFor(r,F.un);
-    h+=`<tr>
-      <td><div class="tema">${esc(r.tema)}</div><div class="sol">${esc(r.sol)}</div>${r.link?`<a class="link" href="${esc(r.link)}" target="_blank" rel="noopener">Reportar aquí ↗</a>`:""}</td>
+    h+=`<tr class="${r.estado==="Cerrada"?"closed":""}">
+      <td><div class="tema">${esc(r.tema)}${alcTag(r)}</div><div class="sol">${esc(r.sol)}</div>${r.link?`<a class="link" href="${esc(r.link)}" target="_blank" rel="noopener">Reportar aquí ↗</a>`:""}</td>
       <td class="fecha">${fmtDate(r.fecha)}<br>${late?`<span class="tag venc">Vencida</span>`:r.estado==="Cerrada"?`<span class="tag ok">Cerrada</span>`:""}</td>
       ${hasResp?`<td class="fecha">${esc(r.resp)}</td>`:""}
       ${DATA.uns.map(u=>{const s=r.st[u]; const un=notesFor(r,u); const tip=`${u} · ${s?stLabel(s):"Sin dato"}${un&&un!==r.notas?"\n"+un:""}`;
+        if(ADMIN) return `<td><select class="st-sel ${s||"NA"}" data-id="${r.id}" data-sun="${u}" aria-label="${u}">${["Pendiente","Parcial","Enviado","NA"].map(o=>`<option value="${o}" ${o===(s||"NA")?"selected":""}>${stLabel(o)}</option>`).join("")}</select></td>`;
         return `<td><span class="st ${s||"NA"} ${(F.un&&F.un!==u)||(F.est&&s!==F.est)?"dim":""}" data-tip="${esc(tip)}">${s?stLabel(s):"–"}</span></td>`;}).join("")}
       <td>${nts?`<button class="notes-btn" data-id="${r.id}">${open.has(r.id)?"Ocultar":"Notas"}</button>`:""}</td>
+      ${ADMIN?`<td><div class="row-actions"><button class="abtn sm" data-act="edit" data-id="${r.id}">Editar</button>${r.estado==="Cerrada"?`<button class="abtn sm" data-act="reopen" data-id="${r.id}">Reabrir</button>`:`<button class="abtn sm" data-act="close" data-id="${r.id}">Cerrar</button>`}</div></td>`:""}
     </tr>`;
-    if(open.has(r.id)&&nts) h+=`<tr class="notes-row"><td colspan="${DATA.uns.length+4}"><div class="nt">${esc(nts)}</div></td></tr>`;
+    if(open.has(r.id)&&nts) h+=`<tr class="notes-row"><td colspan="${ncol}"><div class="nt">${esc(nts)}</div></td></tr>`;
+  });
   });
   $("#tbl").innerHTML=h+"</tbody>";
 }
@@ -477,16 +841,17 @@ function render(){ renderFilters(); renderKpis(); renderUnBars(); renderTemaBars
 
 /* ============ EVENTOS ============ */
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-un],[data-est],[data-tema],.notes-btn"); if(!t) return;
-  if(t.classList.contains("notes-btn")){ const id=+t.dataset.id; open.has(id)?open.delete(id):open.add(id); renderTable(); return; }
+  const t=e.target.closest("[data-un],[data-est],[data-alc],[data-tema],.notes-btn"); if(!t) return;
+  if(t.classList.contains("notes-btn")){ const id=t.dataset.id; open.has(id)?open.delete(id):open.add(id); renderTable(); return; }
   if(t.dataset.un!==undefined){ const u=t.dataset.un||null; F.un = (F.un===u && t.closest("#unBars,#tbl")) ? null : u; }
   if(t.dataset.est!==undefined) F.est=t.dataset.est;
+  if(t.dataset.alc!==undefined) F.alc=t.dataset.alc;
   if(t.dataset.tema!==undefined) F.tema = F.tema===t.dataset.tema ? "" : t.dataset.tema;
   render();
 });
 $("#tema").addEventListener("change",e=>{F.tema=e.target.value; render();});
 $("#q").addEventListener("input",e=>{F.q=e.target.value; renderKpis(); renderUnBars(); renderTemaBars(); renderTable();});
-$("#clear").addEventListener("click",()=>{F.un=null;F.est="";F.tema="";F.q="";$("#q").value="";render();});
+$("#clear").addEventListener("click",()=>{F.un=null;F.est="";F.alc="";F.tema="";F.q="";$("#q").value="";render();});
 
 // Tooltip
 const tip=$("#tip");
@@ -511,12 +876,12 @@ function wrapLines(ctx,text,maxW,maxLines){
 }
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h);}
 function buildImage(){
-  const rows=visible(), uns=DATA.uns, b=base();
+  const rows=visible().filter(r=>r.estado==="Abierta"), uns=DATA.uns, b=base();
   const W=1100, S=2, PAD=28, FONT=getComputedStyle(document.body).fontFamily;
   const colSol=380, colFecha=90, colU=(W-PAD*2-colSol-colFecha)/uns.length;
   const meas=document.createElement("canvas").getContext("2d"); meas.font=`600 13px ${FONT}`;
-  const rowH=rows.map(r=>{const n=wrapLines(meas,r.sol,colSol-16,2).length; return 22+n*17;});
-  const H= 96 + 108 + 44 + rowH.reduce((a,c)=>a+c,0) + (rows.length?0:50) + 64 + 64;
+  const items=[]; groupsOf(rows).forEach(([t,l])=>{ items.push({hdr:t,n:l.length,h:30}); l.forEach(r=>items.push({r,h:22+wrapLines(meas,r.sol,colSol-16,2).length*17})); });
+  const H= 96 + 108 + 44 + items.reduce((a,c)=>a+c.h,0) + (rows.length?0:50) + 64 + 64;
   const cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
   const c=cv.getContext("2d"); c.scale(S,S);
   c.fillStyle="#fff"; c.fillRect(0,0,W,H);
@@ -549,10 +914,22 @@ function buildImage(){
   c.textAlign="center"; uns.forEach((u,i)=>c.fillText(u,PAD+colSol+colFecha+colU*i+colU/2,y+20)); c.textAlign="left";
   y+=36;
   const COL={Enviado:["#D7F0DE","#14643A"],Parcial:["#FFF0C2","#7A5800"],Pendiente:["#FFDCCF","#A3360E"],NA:["#EDEFF3","#6B7385"]};
-  rows.forEach((r,ri)=>{
-    const h=rowH[ri];
-    if(ri%2){c.fillStyle="#FAFBFD";c.fillRect(PAD,y-2,W-PAD*2,h);}
-    c.fillStyle="#7A8399"; c.font=`700 10px ${FONT}`; c.fillText(String(r.tema).toUpperCase(),PAD+10,y+12);
+  let ri=0;
+  items.forEach(it=>{
+    const h=it.h;
+    if(it.hdr){
+      c.fillStyle="#E8ECF8"; c.fillRect(PAD,y,W-PAD*2,h-4);
+      c.fillStyle="#0B2A8A"; c.font=`700 11px ${FONT}`; const t=it.hdr.toUpperCase(); c.fillText(t,PAD+10,y+17);
+      c.fillStyle="#7A8399"; c.fillText(String(it.n),PAD+18+c.measureText(t).width,y+17);
+      y+=h; ri=0; return;
+    }
+    const r=it.r;
+    if(ri++%2){c.fillStyle="#FAFBFD";c.fillRect(PAD,y-2,W-PAD*2,h);}
+    c.fillStyle="#7A8399"; c.font=`700 10px ${FONT}`; const tt=String(r.tema).toUpperCase(); c.fillText(tt,PAD+10,y+12);
+    const al=alcLabel(r);
+    if(al){ const x0=PAD+18+c.measureText(tt).width; c.font=`700 10px ${FONT}`; const w=c.measureText(al).width+12;
+      rr(c,x0,y+2,w,14,7); c.fillStyle=r.alc==="exclusiva"?"#FCE4F0":"#EEE9FB"; c.fill();
+      c.fillStyle=r.alc==="exclusiva"?"#A3125E":"#5B3BB5"; c.fillText(al,x0+6,y+12); }
     c.fillStyle="#14203B"; c.font=`600 13px ${FONT}`;
     wrapLines(c,r.sol,colSol-16,2).forEach((l,k)=>c.fillText(l,PAD+10,y+29+k*17));
     const d=parseD(r.fecha), late=d&&d<today&&r.estado==="Abierta";
@@ -600,17 +977,12 @@ $("#btnCopy").addEventListener("click",async()=>{
 function setSource(html){ $("#source").innerHTML=html; $("#sourceBar").hidden=!html; }
 (async function init(){
   $("#corte").textContent = "Hoy: "+longDate(new Date());
-  try{
-    const res=await fetch(EXCEL_FILE+"?v="+Date.now(),{cache:"no-store"});
-    if(!res.ok) throw new Error(res.status);
-    const lm=res.headers.get("last-modified");
-    DATA=prepare(await readXlsx(await res.arrayBuffer()));
-    setSource("");
-  }catch(e){
-    DATA=prepare(SNAPSHOT);
-    setSource(`⚠️ No se encontró <b>${EXCEL_FILE}</b>: se muestran datos guardados del ${SNAPSHOT_DATE}.`);
-  }
+  if(ADMIN){ $("#adminbar").hidden=false; }
+  await loadData();
+  derive();
+  setSource(ORIGIN==="snapshot" ? `⚠️ No se encontraron los datos publicados: se muestran datos guardados del ${SNAPSHOT_DATE}.` : "");
   render();
+  if(ADMIN){ updateAdminBar(); if(!ghCfg().tok) openKey(); }
 })();
 </script>
 </body>
