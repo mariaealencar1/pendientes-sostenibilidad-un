@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-03T03:07:18.151Z",
+  "actualizado": "2026-12-03T22:31:20.148Z",
   "rows": [
     {
       "id": "r1",
@@ -23,7 +23,7 @@
         "OE": "Parcial",
         "PROMART": "Parcial"
       },
-      "notas": "IFXP: Cerrado\nSPSA: Pendiente de programar 1 auditoría \nOechsle: Pendiente 3 programaciones\nPromart: Pendientes 2 auditorías \nFAPE: Pendiente todas\nReal Plaza: Registar 5 nuevos prov. críticos homologados en excel",
+      "notas": "IFXP: Cerrado\nVerificar las fechas programadas: \nSPSA: Pendiente de programar 1 auditoría \nOechsle: Pendiente 3 programaciones\nPromart: Pendientes 2 auditorías \nFAPE: Pendiente todas\nReal Plaza: Registar 5 nuevos prov. críticos homologados en excel",
       "link": "https://intercorpretail.sharepoint.com/:x:/s/SostenibilidadIntercorpRetail/IQAFlqvsGRsSQo1ltI_Iq_LTAeBqxm3GtthCTf9-J8H_Vis?e=4iiNVh&CID=1bf5e41c-b62d-a472-e67e-b295fc8fb201&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjExMTIwNzMuMTMiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D",
       "resp": "",
       "cerrada": false
