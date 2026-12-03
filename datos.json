@@ -1,0 +1,583 @@
+{
+  "uns": [
+    "SPSA",
+    "IRPHARMA",
+    "RP",
+    "SIP",
+    "OE",
+    "PROMART"
+  ],
+  "actualizado": "2026-12-03T02:29:10.372Z",
+  "rows": [
+    {
+      "id": "r1",
+      "area": "Intercorp Retail",
+      "tema": "Cadena de Suministro",
+      "sol": "2da Auditoría de Proveedores Críticos",
+      "fecha": "2026-01-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Pendiente",
+        "RP": "Pendiente",
+        "SIP": "Enviado",
+        "OE": "Parcial",
+        "PROMART": "Parcial"
+      },
+      "notas": "IFXP: Cerrado\nSPSA: Cierra 15 Oct\nOechsle: Octubre. En proceso de ejecución\nPromart: Octubre. Pendiente que registre proveedores en excel\nFAPE: Pendiente\nReal Plaza: Registar 5 nuevos prov. críticos homologados en excel",
+      "link": "https://intercorpretail.sharepoint.com/:x:/s/SostenibilidadIntercorpRetail/IQAFlqvsGRsSQo1ltI_Iq_LTAeBqxm3GtthCTf9-J8H_Vis?e=4iiNVh&CID=1bf5e41c-b62d-a472-e67e-b295fc8fb201&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjExMTIwNzMuMTMiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r3",
+      "area": "Intercorp Retail",
+      "tema": "App Residuos",
+      "sol": "Reporte de tiendas / Envio de reportes RP y PRO",
+      "fecha": "2026-04-30",
+      "st": {
+        "SPSA": "Parcial",
+        "IRPHARMA": "Parcial",
+        "RP": "Pendiente",
+        "SIP": "NA",
+        "OE": "Parcial",
+        "PROMART": "Parcial"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r4",
+      "area": "Intercorp Retail",
+      "tema": "Cadena de Suministro",
+      "sol": "Evaluación de proveedores críticos (nueva plataforma)",
+      "fecha": "2026-06-30",
+      "st": {
+        "SPSA": "Parcial",
+        "IRPHARMA": "Parcial",
+        "RP": "Parcial",
+        "SIP": "Parcial",
+        "OE": "Parcial",
+        "PROMART": "Parcial"
+      },
+      "notas": "Promart: 19/42 % desde Diciembre",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r5",
+      "area": "Intercorp Retail",
+      "tema": "Cadena de Suministro",
+      "sol": "Planes de Mejora de Proveedores",
+      "fecha": "2026-06-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Parcial",
+        "RP": "Pendiente",
+        "SIP": "Parcial",
+        "OE": "Parcial",
+        "PROMART": "Pendiente"
+      },
+      "notas": "SPSA: Van 5 de 5\nOE: Van 3 de 5\nIFXP: Van 2 de 5 (1 proveedor confirmó que no podrá realizarlo)\nPromart: Van 1 de 5\nFAPE: Pendiente registrar en excel\nRP: Pendiente registrar en excel",
+      "link": "https://intercorpretail.sharepoint.com/:x:/r/sites/SostenibilidadIntercorpRetail/_layouts/15/Doc.aspx?sourcedoc=%7Bb9057e3b-b65f-4b44-965a-44c735699c5f%7D&action=edit&activeCell=%27Sheet1%27!J13&wdinitialsession=8364dfb8-60e9-f4cb-75a7-982f6df80fc8&wdrldsc=4&wdrldc=1&wdrldr=AccessTokenExpiredWarningUnauthenticated%2CRefreshin&CID=16f07a61-66a2-8801-6e98-5dbd2836e9b7&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjExMTIwNzMuMTMiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r6",
+      "area": "Intercorp Retail",
+      "tema": "Cadena de Suministro",
+      "sol": "Participación Programa Negocios Competitivos",
+      "fecha": "2026-06-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "NA",
+        "SIP": "Pendiente",
+        "OE": "Pendiente",
+        "PROMART": "Pendiente"
+      },
+      "notas": "SPSA: Va con Esmeralda Corp.\nFAPE: Confirmó que no va con el programa\nOE, PRO, SIP: Pendiente confirmar",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r7",
+      "area": "Intercorp Retail",
+      "tema": "Packaging",
+      "sol": "Enviar cuestionario a proveedores de MMPP",
+      "fecha": "2026-06-30",
+      "st": {
+        "SPSA": "Parcial",
+        "IRPHARMA": "Enviado",
+        "RP": "NA",
+        "SIP": "NA",
+        "OE": "Pendiente",
+        "PROMART": "Parcial"
+      },
+      "notas": "FP: 83%\nSPSA: 18%\nPRO: 9%",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r8",
+      "area": "Intercorp Retail",
+      "tema": "Packaging",
+      "sol": "Status de levantamiento de data",
+      "fecha": "2026-06-30",
+      "st": {
+        "SPSA": "Parcial",
+        "IRPHARMA": "Enviado",
+        "RP": "NA",
+        "SIP": "NA",
+        "OE": "Pendiente",
+        "PROMART": "Parcial"
+      },
+      "notas": "FAPE: Cerrado\nPromart: Acaba de actualizar nuevos datos de packaging\nSPSA: Por actualizar\nOE: Pendiente enviar data de productos",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r9",
+      "area": "Intercorp",
+      "tema": "FEN",
+      "sol": "Acciones FEN",
+      "fecha": "2026-12-02",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Pendiente",
+        "PROMART": "Parcial"
+      },
+      "notas": "FAPE: Acciones si / Pendiente indicar montos y cantidades\nSPSA: Acciones si / Montos si\nReal Plaza: Acciones si / Pendiente indicar montos y cantidades\nPromart: Acciones si / Pendiente montos\nOechsle: Pendiente acciones y montos\nSIP: Pendiente acciones y montos",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r11",
+      "area": "Intercorp Retail",
+      "tema": "Agua",
+      "sol": "Iniciativas de reducción de consumo de agua",
+      "fecha": "2026-12-03",
+      "st": {
+        "SPSA": "Parcial",
+        "IRPHARMA": "Pendiente",
+        "RP": "Pendiente",
+        "SIP": "Enviado",
+        "OE": "Pendiente",
+        "PROMART": "Pendiente"
+      },
+      "notas": "Validar con las UN que reportaron si son las únicas iniciativas",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r12",
+      "area": "Intercorp Retail",
+      "tema": "ELSA",
+      "sol": "Levantamiento de encuestas ELSA",
+      "fecha": "2026-12-10",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Pendiente",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Pendiente"
+      },
+      "notas": "SPSA: Abril\nFAPE: 10/12\nRP: Nov\nSIP: 16/11\nOE: cierra 20/11\nPromart:",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r13",
+      "area": "Intercorp Retail",
+      "tema": "Reporte de Sostenibilidad",
+      "sol": "Fotos para Reporte de Sostenibilidad",
+      "fecha": "2026-01-08",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r14",
+      "area": "Intercorp Retail",
+      "tema": "Informe Inversionistas",
+      "sol": "Solicitud de indicadores 2025",
+      "fecha": "2026-01-14",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "NA"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r15",
+      "area": "Intercorp Retail",
+      "tema": "Anemia Cero",
+      "sol": "Lista de tiendas para tamizajes",
+      "fecha": "2026-01-31",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "NA",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "NA"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r16",
+      "area": "Intercorp Retail",
+      "tema": "Cadena de Suministro",
+      "sol": "Lista de proveedores críticos a auditar",
+      "fecha": "2026-01-31",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r17",
+      "area": "Intercorp Retail",
+      "tema": "Cadena de Suministro",
+      "sol": "Confirmación de auditorías realizadas",
+      "fecha": "2026-01-31",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "RP esta validando homologación (validar fecha de cierre de checklist de homologacion)\nIFXP: 4/5 (1 cambio de proveedor)\nOE: 1/5 (2 programadas, 2 pendientes)",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r18",
+      "area": "Intercorp Retail",
+      "tema": "Comité",
+      "sol": "Lámina Valor Compartido",
+      "fecha": "2026-02-13",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r19",
+      "area": "Intercorp Retail",
+      "tema": "Auditorías",
+      "sol": "Auditorias Febrero",
+      "fecha": "2026-02-28",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "NA",
+        "RP": "NA",
+        "SIP": "NA",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r20",
+      "area": "Intercorp Retail",
+      "tema": "Huella de Carbono",
+      "sol": "Medición de la Huella Carbono",
+      "fecha": "2026-03-31",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "Real Plaza ya realizó su verificación externa. A la espera de resultados. Confirmar resultados.\nSPSA para 3era sem de Mayo (ver.externa)\nFAPE para 4ta sem de Mayo (ver. externa)\nOE ya paso ver. interna y todo Ok. Observaciones con logistica, Aire CC., Contabilidad, Combustible. Fin de mayo cerrar observacioes. Luego, auditoría externa",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r21",
+      "area": "Intercorp Retail",
+      "tema": "Auditorías",
+      "sol": "Auditorias Abril",
+      "fecha": "2026-04-09",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "NA",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r22",
+      "area": "Intercorp Retail",
+      "tema": "ELSA",
+      "sol": "Comunicar nuevos precios ELSA",
+      "fecha": "2026-04-15",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r23",
+      "area": "Intercorp Retail",
+      "tema": "Reporte de Sostenibilidad",
+      "sol": "Reporte de Sostenbilidad Fase 1",
+      "fecha": "2026-04-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "NA"
+      },
+      "notas": "Falta 1 evidencia de packaging",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r24",
+      "area": "Intercorp Retail",
+      "tema": "Reporte de Sostenibilidad",
+      "sol": "Reporte de Sostenbilidad Fase 2",
+      "fecha": "2026-04-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "NA"
+      },
+      "notas": "Real Plaza: Follow up de area de Lupe.",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r25",
+      "area": "Intercorp Retail",
+      "tema": "Plan de Sostenibilidad",
+      "sol": "Planes de Sostenibilidad 2026",
+      "fecha": "2026-04-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r26",
+      "area": "Intercorp Retail",
+      "tema": "Anemia Cero",
+      "sol": "Coordinación de tiendas",
+      "fecha": "2026-04-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "NA",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "NA"
+      },
+      "notas": "SPSA: Confirmar asistencia de Camila / Pedir tiendas pendientes\nReal Plaza: Confirmar pendientes de fechas",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r27",
+      "area": "Intercorp Retail",
+      "tema": "DEI",
+      "sol": "Censo",
+      "fecha": "2026-06-30",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r28",
+      "area": "Intercorp Retail",
+      "tema": "Transición",
+      "sol": "Pendientes:\n- One Promart (Confirmación de cambios y acceso a base de datos)\n- Status Packaging (Continuación de recopilación de data)\n- Squads HdC Final (Presentación con resultados finales)\n- Evaluacioes ASG de proveedores críticos (Reactivación de equipo comercial)\n- Planes de Mejora de Proveedores (Cartones Lo Maximo)\n- Residuos: Revisión de bajada de % de reciclaje\n- Status Vivienda Digna\n- Status Huella de Carbono\n- Status Censo\n- Status Capacitaciones a Proveedores\n- Status Encuesta ELSA",
+      "fecha": "2026-06-30",
+      "st": {
+        "SPSA": "NA",
+        "IRPHARMA": "NA",
+        "RP": "NA",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r29",
+      "area": "Intercorp Retail",
+      "tema": "Intercorp",
+      "sol": "Vive tu Futuro",
+      "fecha": "2026-07-17",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r30",
+      "area": "Intercorp Retail",
+      "tema": "FEN",
+      "sol": "Activación Donación",
+      "fecha": "2026-07-31",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "NA",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "NA"
+      },
+      "notas": "SPSA: Solo donaciones reactivas\nFAPE: Pendiente",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r31",
+      "area": "Intercorp Retail",
+      "tema": "Heladas",
+      "sol": "Activación",
+      "fecha": "2026-07-31",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "Enviado",
+        "OE": "Enviado",
+        "PROMART": "Enviado"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "r32",
+      "area": "Intercorp Retail",
+      "tema": "Reporte de Sostenibilidad",
+      "sol": "Validación de indicadores",
+      "fecha": "2026-08-10",
+      "st": {
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
+        "RP": "Enviado",
+        "SIP": "NA",
+        "OE": "NA",
+        "PROMART": "NA"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    }
+  ]
+}
