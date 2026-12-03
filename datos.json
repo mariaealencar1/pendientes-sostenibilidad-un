@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-03T02:51:47.772Z",
+  "actualizado": "2026-12-03T02:57:34.884Z",
   "rows": [
     {
       "id": "r1",
@@ -168,11 +168,11 @@
       "sol": "Iniciativas de reducción de consumo de agua",
       "fecha": "2026-12-03",
       "st": {
-        "SPSA": "Parcial",
-        "IRPHARMA": "Pendiente",
+        "SPSA": "Enviado",
+        "IRPHARMA": "Enviado",
         "RP": "Pendiente",
         "SIP": "Enviado",
-        "OE": "Pendiente",
+        "OE": "Enviado",
         "PROMART": "Pendiente"
       },
       "notas": "Validar con las UN que reportaron si son las únicas iniciativas",
