@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-03T02:29:10.372Z",
+  "actualizado": "2026-12-03T02:37:49.914Z",
   "rows": [
     {
       "id": "r1",
@@ -16,14 +16,14 @@
       "sol": "2da Auditoría de Proveedores Críticos",
       "fecha": "2026-01-30",
       "st": {
-        "SPSA": "Enviado",
+        "SPSA": "Parcial",
         "IRPHARMA": "Pendiente",
         "RP": "Pendiente",
         "SIP": "Enviado",
         "OE": "Parcial",
         "PROMART": "Parcial"
       },
-      "notas": "IFXP: Cerrado\nSPSA: Cierra 15 Oct\nOechsle: Octubre. En proceso de ejecución\nPromart: Octubre. Pendiente que registre proveedores en excel\nFAPE: Pendiente\nReal Plaza: Registar 5 nuevos prov. críticos homologados en excel",
+      "notas": "IFXP: Cerrado\nSPSA: Pendiente de programar 1 auditoría \nOechsle: Pendiente 3 programaciones\nPromart: Pendientes 2 auditorías \nFAPE: Pendiente todas\nReal Plaza: Registar 5 nuevos prov. críticos homologados en excel",
       "link": "https://intercorpretail.sharepoint.com/:x:/s/SostenibilidadIntercorpRetail/IQAFlqvsGRsSQo1ltI_Iq_LTAeBqxm3GtthCTf9-J8H_Vis?e=4iiNVh&CID=1bf5e41c-b62d-a472-e67e-b295fc8fb201&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjExMTIwNzMuMTMiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D",
       "resp": "",
       "cerrada": false
