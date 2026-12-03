@@ -7,14 +7,14 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-03T02:38:13.426Z",
+  "actualizado": "2026-12-03T02:51:47.772Z",
   "rows": [
     {
       "id": "r1",
       "area": "Intercorp Retail",
       "tema": "Cadena de Suministro",
       "sol": "2da Auditoría de Proveedores Críticos",
-      "fecha": "2026-02-04",
+      "fecha": "2026-12-04",
       "st": {
         "SPSA": "Parcial",
         "IRPHARMA": "Pendiente",
