@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-03T02:57:34.884Z",
+  "actualizado": "2026-12-03T03:07:18.151Z",
   "rows": [
     {
       "id": "r1",
@@ -73,12 +73,12 @@
       "sol": "Planes de Mejora de Proveedores",
       "fecha": "2026-06-30",
       "st": {
-        "SPSA": "Enviado",
-        "IRPHARMA": "Parcial",
+        "SPSA": "Parcial",
+        "IRPHARMA": "Pendiente",
         "RP": "Pendiente",
         "SIP": "Parcial",
         "OE": "Parcial",
-        "PROMART": "Pendiente"
+        "PROMART": "Parcial"
       },
       "notas": "SPSA: Van 5 de 5\nOE: Van 3 de 5\nIFXP: Van 2 de 5 (1 proveedor confirmó que no podrá realizarlo)\nPromart: Van 1 de 5\nFAPE: Pendiente registrar en excel\nRP: Pendiente registrar en excel",
       "link": "https://intercorpretail.sharepoint.com/:x:/r/sites/SostenibilidadIntercorpRetail/_layouts/15/Doc.aspx?sourcedoc=%7Bb9057e3b-b65f-4b44-965a-44c735699c5f%7D&action=edit&activeCell=%27Sheet1%27!J13&wdinitialsession=8364dfb8-60e9-f4cb-75a7-982f6df80fc8&wdrldsc=4&wdrldc=1&wdrldr=AccessTokenExpiredWarningUnauthenticated%2CRefreshin&CID=16f07a61-66a2-8801-6e98-5dbd2836e9b7&clickParams=eyJYLUFwcE5hbWUiOiJNaWNyb3NvZnQgT3V0bG9vayBXZWIgQXBwIiwiWC1BcHBWZXJzaW9uIjoiMjAyNjExMTIwNzMuMTMiLCJPUyI6IldpbmRvd3MgMTEifQ%3D%3D",
@@ -159,7 +159,7 @@
       "notas": "FAPE: Acciones si / Pendiente indicar montos y cantidades\nSPSA: Acciones si / Montos si\nReal Plaza: Acciones si / Pendiente indicar montos y cantidades\nPromart: Acciones si / Pendiente montos\nOechsle: Pendiente acciones y montos\nSIP: Pendiente acciones y montos",
       "link": "",
       "resp": "",
-      "cerrada": false
+      "cerrada": true
     },
     {
       "id": "r11",
