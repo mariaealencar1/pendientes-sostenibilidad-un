@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-04T23:34:12.828Z",
+  "actualizado": "2026-12-04T23:36:25.467Z",
   "rows": [
     {
       "id": "r1",
@@ -573,6 +573,25 @@
         "SIP": "NA",
         "OE": "NA",
         "PROMART": "NA"
+      },
+      "notas": "",
+      "link": "",
+      "resp": "",
+      "cerrada": false
+    },
+    {
+      "id": "rmx9mgw5f7z04",
+      "area": "Intercorp Retail",
+      "tema": "Estrategia",
+      "sol": "Plan de Sostenibilidad 2027",
+      "fecha": "2027-01-05",
+      "st": {
+        "SPSA": "Pendiente",
+        "IRPHARMA": "Pendiente",
+        "RP": "Pendiente",
+        "SIP": "Pendiente",
+        "OE": "Pendiente",
+        "PROMART": "Pendiente"
       },
       "notas": "",
       "link": "",
