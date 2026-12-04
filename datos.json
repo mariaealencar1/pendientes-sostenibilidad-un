@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-04T23:30:37.259Z",
+  "actualizado": "2026-12-04T23:31:20.474Z",
   "rows": [
     {
       "id": "r1",
@@ -35,11 +35,11 @@
       "sol": "Reporte en APP de Residuos",
       "fecha": "2026-04-30",
       "st": {
-        "SPSA": "Parcial",
+        "SPSA": "Enviado",
         "IRPHARMA": "Parcial",
         "RP": "NA",
         "SIP": "NA",
-        "OE": "Parcial",
+        "OE": "Enviado",
         "PROMART": "NA"
       },
       "notas": "FAPE: Falta Surquillo y Cappa / cerro AQ",
