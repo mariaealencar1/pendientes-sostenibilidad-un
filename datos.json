@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-03T22:31:20.148Z",
+  "actualizado": "2026-12-04T01:22:24.496Z",
   "rows": [
     {
       "id": "r1",
@@ -99,7 +99,7 @@
         "OE": "Pendiente",
         "PROMART": "Pendiente"
       },
-      "notas": "SPSA: Va con Esmeralda Corp.\nFAPE: Confirmó que no va con el programa\nOE, PRO, SIP: Pendiente confirmar",
+      "notas": "SPSA: Va con Esmeralda Corp.\nFAPE: Confirmó que no va con el programa\nPRO: Pendiente confirmar\nSIP: Por confirmar\nOE: Por confirmar",
       "link": "",
       "resp": "",
       "cerrada": false
