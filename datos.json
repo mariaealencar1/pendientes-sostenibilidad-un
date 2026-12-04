@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-04T23:31:20.474Z",
+  "actualizado": "2026-12-04T23:34:12.828Z",
   "rows": [
     {
       "id": "r1",
@@ -175,7 +175,7 @@
         "OE": "Enviado",
         "PROMART": "Pendiente"
       },
-      "notas": "Validar con las UN que reportaron si son las únicas iniciativas",
+      "notas": "",
       "link": "",
       "resp": "",
       "cerrada": false
