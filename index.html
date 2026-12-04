@@ -319,6 +319,7 @@
   <div class="box">
     <div class="bar">
       <b>Imagen para el correo</b>
+      <label class="ab-check"><input type="checkbox" id="imgNotes" checked> Incluir notas</label>
       <button class="btn primary" id="btnCopy">Copiar imagen</button>
       <button class="btn" id="btnDown">Descargar PNG</button>
       <button class="btn" id="btnClose">Cerrar</button>
@@ -372,13 +373,14 @@ function avance(rows, uns){
 }
 function notesFor(r, un){
   if(!r.notas) return "";
-  if(!un) return r.notas;
+  const clean = t => t.split(/\n/).filter(l=>l.trim() && !/^[^:]{1,30}:\s*$/.test(l.trim())).join("\n"); // quita líneas vacías tipo "Promart:"
+  if(!un) return clean(r.notas);
   const al = (ALIASES[un]||[un]).map(norm);
   const lines = r.notas.split(/\n/).filter(l=>{
     const head = norm(l.split(":")[0]);
     return head.split(/[,/ ]+/).some(t=>al.includes(t)) || al.includes(head);
   });
-  return lines.join("\n");
+  return clean(lines.join("\n"));
 }
 
 /* ============ LECTOR DE EXCEL (sin librerías) ============ */
@@ -880,7 +882,12 @@ function buildImage(){
   const W=1100, S=2, PAD=28, FONT=getComputedStyle(document.body).fontFamily;
   const colSol=380, colFecha=90, colU=(W-PAD*2-colSol-colFecha)/uns.length;
   const meas=document.createElement("canvas").getContext("2d"); meas.font=`600 13px ${FONT}`;
-  const items=[]; groupsOf(rows).forEach(([t,l])=>{ items.push({hdr:t,n:l.length,h:30}); l.forEach(r=>items.push({r,h:22+wrapLines(meas,r.sol,colSol-16,2).length*17})); });
+  const withNotes=$("#imgNotes").checked, NW=W-PAD*2-36, MAXN=8;
+  const noteLines=r=>{ if(!withNotes) return []; const t=notesFor(r,F.un); if(!t) return [];
+    meas.font=`12px ${FONT}`; let out=[]; t.split(/\n/).map(x=>x.trim()).filter(Boolean).forEach(l=>out.push(...wrapLines(meas,l,NW,3)));
+    meas.font=`600 13px ${FONT}`;
+    if(out.length>MAXN){ out=out.slice(0,MAXN); out[MAXN-1]+=" …"; } return out; };
+  const items=[]; groupsOf(rows).forEach(([t,l])=>{ items.push({hdr:t,n:l.length,h:30}); l.forEach(r=>{ const hb=22+wrapLines(meas,r.sol,colSol-16,2).length*17, nl=noteLines(r); items.push({r,hb,nl,h:hb+(nl.length?nl.length*16+18:0)}); }); });
   const H= 96 + 108 + 44 + items.reduce((a,c)=>a+c.h,0) + (rows.length?0:50) + 64 + 64;
   const cv=document.createElement("canvas"); cv.width=W*S; cv.height=H*S;
   const c=cv.getContext("2d"); c.scale(S,S);
@@ -933,14 +940,25 @@ function buildImage(){
     c.fillStyle="#14203B"; c.font=`600 13px ${FONT}`;
     wrapLines(c,r.sol,colSol-16,2).forEach((l,k)=>c.fillText(l,PAD+10,y+29+k*17));
     const d=parseD(r.fecha), late=d&&d<today&&r.estado==="Abierta";
-    c.fillStyle=late?"#A3360E":"#4A5570"; c.font=`${late?700:400} 12px ${FONT}`; c.fillText(fmtDate(r.fecha),PAD+colSol+4,y+h/2+2);
+    const hb=it.hb;
+    c.fillStyle=late?"#A3360E":"#4A5570"; c.font=`${late?700:400} 12px ${FONT}`; c.fillText(fmtDate(r.fecha),PAD+colSol+4,y+hb/2+2);
     uns.forEach((u,i)=>{
-      const s=r.st[u]||"NA", [bg,fg]=COL[s], x=PAD+colSol+colFecha+colU*i+4, cy=y+h/2-13;
+      const s=r.st[u]||"NA", [bg,fg]=COL[s], x=PAD+colSol+colFecha+colU*i+4, cy=y+hb/2-13;
       c.globalAlpha = (F.un&&F.un!==u)||(F.est&&r.st[u]!==F.est) ? .3 : 1;
       rr(c,x,cy,colU-8,24,6); c.fillStyle=bg; c.fill();
       c.fillStyle=fg; c.font=`600 11px ${FONT}`; c.textAlign="center"; c.fillText(r.st[u]?stLabel(s):"–",x+(colU-8)/2,cy+16); c.textAlign="left";
       c.globalAlpha=1;
     });
+    if(it.nl.length){
+      const ny=y+hb-4, nh=it.nl.length*16+12;
+      rr(c,PAD+10,ny,W-PAD*2-20,nh,6); c.fillStyle="#F3F5FC"; c.fill();
+      c.fillStyle="#0B2A8A"; c.fillRect(PAD+10,ny,3,nh);
+      c.font=`12px ${FONT}`;
+      it.nl.forEach((l,k)=>{ const m=l.match(/^([^:]{1,30}):(.*)$/);
+        const x0=PAD+22, yy=ny+18+k*16;
+        if(m){ c.fillStyle="#14203B"; c.font=`700 12px ${FONT}`; c.fillText(m[1]+":",x0,yy); const w=c.measureText(m[1]+":").width; c.font=`12px ${FONT}`; c.fillStyle="#4A5570"; c.fillText(m[2],x0+w,yy); }
+        else { c.fillStyle="#4A5570"; c.fillText(l,x0,yy); } });
+    }
     c.strokeStyle="#EEF0F5"; c.lineWidth=1; c.beginPath(); c.moveTo(PAD,y+h-2); c.lineTo(W-PAD,y+h-2); c.stroke();
     y+=h;
   });
@@ -954,14 +972,18 @@ function buildImage(){
   const uw=LOGO_UN_IMG.naturalWidth*(22/LOGO_UN_IMG.naturalHeight); c.drawImage(LOGO_UN_IMG,(W-uw)/2,H-39,uw,22);
   return cv;
 }
-$("#btnImg").addEventListener("click",async()=>{
+async function refreshImage(){
   await document.fonts.ready; await Promise.all([LOGO_IR_IMG.decode(),LOGO_UN_IMG.decode()]).catch(()=>{});
   const cv=buildImage();
   $("#imgPrev").src=cv.toDataURL("image/png");
   cv.toBlob(b=>imgBlob=b,"image/png");
-  $("#modalMsg").textContent="Usa los filtros del tablero (UN, estado) para cambiar lo que sale en la imagen.";
+}
+$("#btnImg").addEventListener("click",async()=>{
+  await refreshImage();
+  $("#modalMsg").textContent="Usa los filtros del tablero (UN, estado) para cambiar lo que sale en la imagen. Al elegir una UN, salen solo sus notas.";
   $("#modal").classList.add("show");
 });
+$("#imgNotes").addEventListener("change",refreshImage);
 $("#btnClose").addEventListener("click",()=>$("#modal").classList.remove("show"));
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")$("#modal").classList.remove("show");});
 $("#btnDown").addEventListener("click",()=>{
