@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-04T02:12:07.452Z",
+  "actualizado": "2026-12-04T23:26:01.749Z",
   "rows": [
     {
       "id": "r1",
@@ -32,17 +32,17 @@
       "id": "r3",
       "area": "Intercorp Retail",
       "tema": "App Residuos",
-      "sol": "Reporte de tiendas / Envio de reportes RP y PRO",
+      "sol": "Reporte en APP de Residuos",
       "fecha": "2026-04-30",
       "st": {
         "SPSA": "Parcial",
         "IRPHARMA": "Parcial",
-        "RP": "Pendiente",
+        "RP": "NA",
         "SIP": "NA",
         "OE": "Parcial",
-        "PROMART": "Parcial"
+        "PROMART": "NA"
       },
-      "notas": "",
+      "notas": "FAPE: Falta Surquillo y Cappa / cerro AQ",
       "link": "",
       "resp": "",
       "cerrada": false
