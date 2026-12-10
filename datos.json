@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-10T16:03:56.928Z",
+  "actualizado": "2026-12-10T16:06:29.686Z",
   "rows": [
     {
       "id": "r1",
@@ -121,7 +121,7 @@
       "notas": "FP: 83%\nSPSA: 18%\nPRO: 9%",
       "link": "",
       "resp": "",
-      "cerrada": false
+      "cerrada": true
     },
     {
       "id": "r8",
