@@ -7,7 +7,7 @@
     "OE",
     "PROMART"
   ],
-  "actualizado": "2026-12-10T16:06:29.686Z",
+  "actualizado": "2026-12-10T22:46:49.940Z",
   "rows": [
     {
       "id": "r1",
@@ -75,7 +75,7 @@
       "st": {
         "SPSA": "Parcial",
         "IRPHARMA": "Pendiente",
-        "RP": "Pendiente",
+        "RP": "NA",
         "SIP": "Parcial",
         "OE": "Parcial",
         "PROMART": "Parcial"
